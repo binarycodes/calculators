@@ -1,48 +1,43 @@
 /*
- * Layout polish.
- *
- * - Adds breathing room around the header navbar, the action buttons, and
- *   the Details sections that group the input form.
- * - Gives each Details section a card-like background so the form looks
- *   structured rather than a stack of bare inputs.
- *
- * Colors come from colors.css.
+ * Shared pieces inside a calculator screen: the action row, the form
+ * cards with their validation message, repeating input rows, and the framing of
+ * chart and grid cards. The screen's own columns live in workbench.css.
  */
 
-
- vaadin-app-layout[drawer-opened]::part(navbar-top) {
-    padding-inline-start: 0;
- }
-
-/* Header bar: keep the three control groups roomy. ---------------------- */
-.preferences-bar {
-    gap: 1rem;
-}
-
-/* Brand doubles as the home link — strip default link styling. ---------- */
-a.brand-link {
-    text-decoration: none;
-    color: inherit;
-    display: inline-flex;
-}
-
-a.brand-link:hover {
-    color: var(--color-primary);
-}
-
-/* Page title spacing inside the view. */
-.retirement-view > h2 {
-    margin: 0 0 0.5rem;
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-}
-
-
-/* Action row (Calculate + Reset) gets extra top margin. ----------------- */
 .action-row {
-    margin-top: 0.5rem;
     gap: 0.75rem;
+}
+
+/* Rows and sections react to the card they sit in: the same form is narrow
+ * beside the results on a desktop and wide on a tablet. */
+.form-card {
+    container: form-card / inline-size;
+    width: 100%;
+}
+
+/* Tabs sitting inside or around cards drop their own frame, so the cards are
+ * the only boxes. The scroller variable goes with the padding: its overflow
+ * indicators are offset by it and would otherwise force a horizontal scrollbar. */
+.chart-card vaadin-tabsheet,
+.calculator-inputs vaadin-tabsheet {
+    width: 100%;
+    border: 0;
+    background: transparent;
+}
+
+.chart-card vaadin-tabsheet::part(content),
+.calculator-inputs vaadin-tabsheet::part(content) {
+    padding-inline: 0;
+    --vaadin-scroller-padding-inline: 0px;
+}
+
+.chart-card vaadin-tabsheet::part(tabs-container),
+.calculator-inputs vaadin-tabsheet::part(tabs-container) {
+    padding-inline: 0;
+}
+
+.calculator-inputs vaadin-tabsheet > [tab] {
+    padding-inline: 0;
 }
 
 /* The card header's right-hand slot, holding the validation message and the
@@ -59,7 +54,7 @@ a.brand-link:hover {
  * on one line while there is room and wraps only once the header runs out. */
 .form-card-message {
     padding: 0.2rem 0.65rem;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-control);
     background-color: var(--color-danger-bg);
     color: var(--color-danger-text);
     font-size: 0.8rem;
@@ -87,8 +82,8 @@ a.brand-link:hover {
 
 /* Repeating input rows (one record per row: expenses, incomes, investment
  * buckets, …). Two states, no awkward in-between: when the row fits it stays
- * on a single line; below the breakpoint it collapses into a stacked card
- * with one field per line. The fields share the line and shrink to fit
+ * on a single line; below the breakpoint it collapses into a card with
+ * two fields per line. The fields share the line and shrink to fit
  * (min-width: 0) rather than spilling onto a second line. ---------------- */
 .form-row {
     flex-wrap: nowrap;
@@ -108,19 +103,26 @@ a.brand-link:hover {
     display: none;
 }
 
-@media (max-width: 64rem) {
+@container form-card (max-width: 46rem) {
     .form-row {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.5rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 0.5rem 0.75rem;
         padding: 1rem;
         border: 1px solid var(--color-border);
-        border-radius: 10px;
+        border-radius: var(--radius-surface);
         background: var(--color-surface);
     }
 
     .form-row > * {
         width: 100%;
+    }
+
+    .form-row > vaadin-text-field,
+    .form-row > vaadin-date-picker,
+    .form-row > .row-remove {
+        grid-column: 1 / -1;
     }
 
     .form-row .remove-label {
@@ -133,42 +135,25 @@ a.brand-link:hover {
     }
 }
 
-/* Summary cards row spreads out and wraps responsively: as many cards as
- * fit on a row at a ~12rem basis, collapsing to one per row on mobile. ---- */
-.summary-row {
-    gap: 1rem;
-    margin-top: 0.25rem;
-    flex-wrap: wrap;
-}
-
-.summary-row > .summary-card {
-    flex-grow: 1;
-    flex-shrink: 1;
-    flex-basis: 12rem;
-    min-width: 12rem;
-}
-
-/* Charts card framing. -------------------------------------------------- */
-.chart-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 10px;
-    padding: 0.25rem 0.5rem 0.75rem;
-}
-
-/* Grid card framing. ---------------------------------------------------- */
+/* Charts and grids share the form cards' framing. */
+.chart-card,
 .grid-card {
-    background: var(--color-surface);
+    min-width: 0;
     border: 1px solid var(--color-border);
-    border-radius: 10px;
-    padding: 0.75rem 0.75rem 0.25rem;
+    border-radius: var(--radius-surface);
+    background: var(--color-surface);
 }
 
-.grid-card > h2 {
-    margin: 0 0 0.5rem;
-    font-size: 0.85rem;
+.chart-card {
+    padding: 0.75rem 0.75rem 1rem;
+}
+
+.grid-card {
+    padding: 1rem 1.25rem 1.25rem;
+}
+
+.grid-card h2 {
+    margin: 0;
+    font-size: 1rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-text-muted);
 }

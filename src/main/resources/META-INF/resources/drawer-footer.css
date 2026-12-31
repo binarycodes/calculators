@@ -1,37 +1,37 @@
 /*
  * Footer pinned to the bottom of the navigation drawer: two small, muted icon
- * links (Vaadin, GitHub) that brighten to the brand colour on hover.
+ * links (Vaadin, GitHub) that darken on hover.
  */
 
 .drawer-footer {
     padding: var(--vaadin-padding-m, 0.75rem);
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--color-nav-border);
 }
 
 .drawer-footer-link {
     display: inline-flex;
     align-items: center;
-    color: var(--color-text-subtle);
+    color: var(--color-nav-text-muted);
     padding: 0.25rem;
     border-radius: var(--vaadin-radius-m, 0.25rem);
     transition: color 0.15s ease-in-out;
 }
 
 .drawer-footer-link:hover {
-    color: var(--color-primary);
+    color: var(--color-nav-text);
 }
 
 .drawer-footer-version {
     font-size: var(--vaadin-font-size-xs, 0.75rem);
-    color: var(--color-text-subtle);
+    color: var(--color-nav-text-muted);
 }
 
 .drawer-footer-version-link {
-    color: var(--color-text-subtle);
+    color: var(--color-nav-text-muted);
     text-decoration: none;
     transition: color 0.15s ease-in-out;
 }
 
 .drawer-footer-version-link:hover {
-    color: var(--color-primary);
+    color: var(--color-nav-text);
 }

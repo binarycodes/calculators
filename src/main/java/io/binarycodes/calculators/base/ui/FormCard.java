@@ -30,6 +30,7 @@ public class FormCard extends Card {
     private Runnable clearAction = this::blankOwnFields;
 
     public FormCard(String title) {
+        addClassName("form-card");
         setTitle(title);
         this.message.addClassName("form-card-message");
         this.message.setVisible(false);

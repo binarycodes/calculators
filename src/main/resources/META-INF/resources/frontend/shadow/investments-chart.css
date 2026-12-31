@@ -5,7 +5,7 @@
     }
 
     & .interest {
-        fill: var(--chart-success-color);
+        fill: var(--chart-accent-color);
         fill-opacity: 1;
     }
 }

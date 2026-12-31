@@ -62,7 +62,7 @@ class RetirementCalculatorFormBrowserlessTest extends BrowserlessTest {
         roundTrip();
 
         final List<NumberField> stepUpFields = find(NumberField.class, form)
-                .withCaption("Step Up Percentage (Yearly)").all();
+                .withCaption("Step up percentage (yearly)").all();
 
         assertEquals(2, stepUpFields.size(),
                 "expected one Step Up field per contribution row (1 pre + 1 post)");

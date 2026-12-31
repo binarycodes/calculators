@@ -1,0 +1,110 @@
+/*
+ * The calculator's answer: a navy panel with one large headline figure and
+ * the supporting figures as label/value lines. The figures are Vaadin cards,
+ * stripped of their own framing so the panel reads as a single surface.
+ */
+
+.answer-panel {
+    container: answer / inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2.5rem;
+    padding: 1.25rem 1.5rem;
+    border-inline-start: 4px solid var(--color-deep-highlight);
+    border-radius: var(--radius-surface);
+    background: var(--color-deep);
+    color: var(--color-deep-text);
+}
+
+.answer-panel .summary-card {
+    --vaadin-card-background: transparent;
+    --vaadin-card-border-width: 0px;
+    --vaadin-card-padding: 0;
+    --vaadin-card-shadow: none;
+    --vaadin-card-title-color: var(--color-deep-label);
+    --vaadin-card-title-font-size: 1rem;
+    --vaadin-card-title-font-weight: 500;
+    --vaadin-card-title-line-height: 1.4;
+}
+
+.answer-details {
+    display: grid;
+    flex: 2 1 20rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 0.5rem 2.5rem;
+    min-width: 0;
+}
+
+.answer-details .summary-card {
+    --vaadin-card-gap: 1rem;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.answer-details .summary-card::part(content) {
+    flex: none;
+    max-width: 65%;
+    text-align: end;
+}
+
+/* With room to spare, each label goes directly above its figure: pushed to
+ * opposite ends of a wide column, the two are hard to match up. */
+@container answer (min-width: 48rem) {
+    .answer-details {
+        grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+        gap: 0.75rem 1.5rem;
+        align-items: start;
+    }
+
+    .answer-details .summary-card {
+        --vaadin-card-gap: 0.125rem;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+
+    .answer-details .summary-card::part(content) {
+        max-width: none;
+        text-align: start;
+    }
+}
+
+.summary-card-value {
+    font-weight: 600;
+    font-size: 1.1875rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    color: var(--color-deep-text);
+}
+
+.answer-headline {
+    --vaadin-card-gap: 0.125rem;
+    flex: 1 1 15rem;
+    min-width: 0;
+}
+
+.answer-headline .summary-card-value {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.summary-card-subtitle {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--color-deep-label);
+}
+
+.summary-card[status='success'] .summary-card-value {
+    color: var(--color-deep-success);
+}
+
+.summary-card[status='warning'] .summary-card-value {
+    color: var(--color-deep-warning);
+}
+
+.summary-card[status='danger'] .summary-card-value {
+    color: var(--color-deep-danger);
+}

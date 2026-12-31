@@ -13,16 +13,16 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Every calculator tile on the landing page must carry a short description and a
- * menu title. Blurbs and titles now live in the translation bundle, so this
+ * Every calculator tile on the landing page must carry a question and a
+ * menu title. Questions and titles now live in the translation bundle, so this
  * scans for all {@code @Route} views (a newly added calculator is covered
- * automatically) and asserts each route has a non-blank {@code landing.blurb.*}
+ * automatically) and asserts each route has a non-blank {@code landing.question.*}
  * and {@code menu.*} entry — the landing-only empty route ("") is the exception.
  */
-class LandingViewBlurbsTest {
+class LandingViewQuestionsTest {
 
     @Test
-    void every_calculator_route_has_a_blurb_and_menu_title() throws Exception {
+    void every_calculator_route_has_a_question_and_menu_title() throws Exception {
         final ResourceBundle bundle = ResourceBundle.getBundle("vaadin-i18n/translations", Locale.UK);
 
         final var scanner = new ClassPathScanningCandidateComponentProvider(false);
@@ -37,7 +37,7 @@ class LandingViewBlurbsTest {
             if (path.isBlank()) {
                 continue; // the landing page itself carries no tile
             }
-            assertNonBlankKey(bundle, "landing.blurb." + path, viewClass.getSimpleName(), "description");
+            assertNonBlankKey(bundle, "landing.question." + path, viewClass.getSimpleName(), "question");
             assertNonBlankKey(bundle, "menu." + path, viewClass.getSimpleName(), "menu title");
         }
     }

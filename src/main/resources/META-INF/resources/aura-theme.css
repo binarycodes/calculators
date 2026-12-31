@@ -1,0 +1,69 @@
+/*
+ * Maps the app's colour tokens onto Aura, so stock components pick up the
+ * palette. Both halves of each light/dark pair point at the same token because
+ * colors.css already swaps the token itself under html.dark.
+ */
+
+html {
+    --aura-accent-color-light: var(--color-brand);
+    --aura-accent-color-dark: var(--color-brand);
+    --aura-background-color-light: var(--color-page);
+    --aura-background-color-dark: var(--color-page);
+    --aura-app-layout-inset: 0px;
+    --aura-overlay-surface-opacity: 1;
+    --aura-surface-opacity: 1;
+    --vaadin-text-color: var(--color-text);
+    --vaadin-text-color-secondary: var(--color-text-muted);
+    --vaadin-border-color-secondary: var(--color-border);
+    --vaadin-focus-ring-color: var(--color-primary);
+}
+
+/* Controls are flat, so Aura's two small elevation steps draw nothing. Menus and
+ * dialogs use its larger steps and still lift off the page. An invisible shadow
+ * rather than `none`, which is invalid in the lists Aura builds from these. */
+html {
+    --aura-shadow-xs: 0 0 transparent;
+    --aura-shadow-s: 0 0 transparent;
+}
+
+/* Two corner sizes: one for framed surfaces, a tighter one for the controls and
+ * highlights inside them. */
+html {
+    --radius-surface: 0.25rem;
+    --radius-control: 0.1875rem;
+    --vaadin-radius-s: var(--radius-control);
+    --vaadin-radius-m: var(--radius-control);
+    --vaadin-radius-l: var(--radius-surface);
+    --vaadin-badge-border-radius: var(--radius-control);
+}
+
+/* Aura's accent text step is derived from a mid-tone; the navy fill is
+ * too deep for that, so point it at the readable step directly. */
+vaadin-button:not([theme~='primary']) {
+    --aura-accent-text-color: var(--color-primary);
+}
+
+html {
+    --vaadin-card-background: var(--color-surface);
+    --vaadin-card-border-color: var(--color-border);
+    --vaadin-card-border-radius: var(--radius-surface);
+    --vaadin-card-padding: 1.25rem;
+    --vaadin-card-title-font-size: 1rem;
+    --vaadin-card-title-font-weight: 600;
+    --vaadin-input-field-background: var(--color-surface);
+    --vaadin-input-field-border-color: var(--color-field-border);
+    --vaadin-input-field-label-color: var(--color-text-muted);
+    --vaadin-input-field-value-color: var(--color-text);
+    --vaadin-grid-background: var(--color-surface);
+    --vaadin-grid-header-text-color: var(--color-text-muted);
+}
+
+/* Charts fall back to this palette for anything their own stylesheet leaves
+ * unset, legend swatches included. */
+html {
+    --vaadin-charts-color-0: var(--chart-primary-color);
+    --vaadin-charts-color-1: var(--chart-accent-color);
+    --vaadin-charts-color-2: var(--chart-secondary-color);
+    --vaadin-charts-background: var(--color-surface);
+    --vaadin-charts-title-label: var(--color-text);
+}

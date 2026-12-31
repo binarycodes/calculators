@@ -30,7 +30,7 @@ class PrefillDefaultsDisabledIT extends SpringPlaywrightIT {
     @Test
     @DisplayName("The loan form opens with no interest rate when nothing is persisted")
     void loanForm_opensBlank() {
-        NumberFieldElement.getByLabel(page, "Interest Rate").assertValue("");
+        NumberFieldElement.getByLabel(page, "Interest rate").assertValue("");
     }
 
     @Test
@@ -39,7 +39,7 @@ class PrefillDefaultsDisabledIT extends SpringPlaywrightIT {
         assertThat(page.getByRole(AriaRole.BUTTON, new GetByRoleOptions().setName("Reset")))
                 .hasCount(0);
         // Exact, so the per-section "Clear this section" buttons don't also match.
-        assertThat(page.getByRole(AriaRole.BUTTON, new GetByRoleOptions().setName("Clear").setExact(true)))
+        assertThat(page.getByRole(AriaRole.BUTTON, new GetByRoleOptions().setName("Clear all").setExact(true)))
                 .isVisible();
     }
 }

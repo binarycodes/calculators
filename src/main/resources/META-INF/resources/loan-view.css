@@ -1,22 +1,8 @@
 /*
- * Loan / EMI screen. Reuses the shared .form-section, .action-row,
- * .summary-row, .chart-card, and .grid-card rules; only the prepayment lever
+ * Loan / EMI screen. Reuses the shared .form-card, .action-row,
+ * .chart-card, and .grid-card rules; only the prepayment lever
  * captions and the segmented-toggle alignment are view-specific.
  */
-
-.loan-view .summary-row {
-    margin-top: 2.5rem;
-}
-
-.loan-view .subsection-label {
-    font-weight: 600;
-    color: var(--color-text);
-}
-
-.loan-view .subsection-hint {
-    color: var(--vaadin-secondary-text-color, #71717a);
-    font-size: 0.85rem;
-}
 
 /* In the prepayment row the toggle is a form-layout cell pinned to the column
  * width, so the shared grey background would stretch the full column with the
@@ -31,9 +17,8 @@
 .loan-view vaadin-radio-group.segmented-toggle::part(group-field) {
     width: fit-content;
     background-color: var(--color-surface-overlay);
-    padding: 0.25rem;
-    /* Full pill to match the currency / time-horizon toggles elsewhere. */
-    border-radius: 999px;
+    padding: 0.1875rem;
+    border-radius: var(--radius-surface);
 }
 
 /* The amortization-schedule title and its Reduce Tenure / Reduce EMI toggle sit
@@ -55,26 +40,3 @@
 .loan-view .prepay-lever {
     gap: 0.35rem;
 }
-
-/* The prepayment tabs live inside the Prepayments card — drop the tabsheet's
- * own border and side padding so the heading, caption, and tabs read as one
- * card rather than a box within a box. */
-.loan-view .prepay-tabs {
-    border: none;
-}
-
-/* The scroller's sticky overflow indicators are pulled out to the panel edges
- * by a negative margin of one inline padding, so zeroing the padding alone
- * leaves them wider than the panel and the scroller grows a horizontal
- * scrollbar. Zero the variable they read too, the way Vaadin's own no-padding
- * theme does. */
-.loan-view .prepay-tabs::part(content) {
-    padding-inline: 0;
-    --vaadin-scroller-padding-inline: 0px;
-}
-
-/* Align the tab row flush with the card heading and the field below it. */
-.loan-view .prepay-tabs::part(tabs-container) {
-    padding-inline: 0;
-}
-

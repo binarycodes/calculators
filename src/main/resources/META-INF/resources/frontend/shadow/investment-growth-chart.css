@@ -1,12 +1,12 @@
 /*
  * Investment calculator — Corpus Build-Up chart. Same palette as the goal
- * planner: principal = primary brand colour, gains = success accent.
+ * planner: principal = primary brand colour, gains = accent colour.
  *
  * A series class alone (.principal) only reaches the column paths, leaving the
  * legend swatch on Highcharts' default palette. Scoping to this chart's host
  * class and recolouring by palette index also recolours the legend swatch, so
  * bars and legend stay in sync. Series order fixes the mapping:
- *   0 = principal (primary), 1 = gains (success).
+ *   0 = principal (primary), 1 = gains (accent).
  */
 
 :host(.investment-growth-chart) .highcharts-color-0 {
@@ -16,7 +16,7 @@
 }
 
 :host(.investment-growth-chart) .highcharts-color-1 {
-    fill: var(--chart-success-color);
+    fill: var(--chart-accent-color);
     fill-opacity: 1;
-    stroke: var(--chart-success-color);
+    stroke: var(--chart-accent-color);
 }

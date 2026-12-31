@@ -6,6 +6,7 @@ import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
 import com.vaadin.flow.component.html.Anchor;
 import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
@@ -51,15 +52,15 @@ public class MainLayout extends AppLayout {
 
     private RouterLink buildBrand() {
         final H1 brand = new H1(getTranslation("app.name"));
-        brand.getStyle()
-                .setFontSize("var(--vaadin-font-size-xl, 1.25rem)")
-                .setMargin("var(--vaadin-padding-m, 0.75rem)")
-                .setFontWeight("700");
+        brand.addClassName("brand-name");
+
+        final Icon mark = VaadinIcon.CALC.create();
+        mark.addClassName("brand-mark");
 
         // The brand doubles as the link home, replacing the old "Home" menu entry.
         final RouterLink home = new RouterLink();
         home.setRoute(LandingView.class);
-        home.add(brand);
+        home.add(mark, brand);
         home.addClassName("brand-link");
         return home;
     }

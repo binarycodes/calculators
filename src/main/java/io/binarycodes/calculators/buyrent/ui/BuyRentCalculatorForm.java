@@ -332,7 +332,6 @@ public class BuyRentCalculatorForm extends VerticalLayout implements CalculatorF
         final FormCard formCard = new FormCard(title);
         formCard.add(content);
         formCard.setWidthFull();
-        formCard.addClassName("form-section");
         return formCard;
     }
 
@@ -340,7 +339,7 @@ public class BuyRentCalculatorForm extends VerticalLayout implements CalculatorF
         final FormLayout layout = new FormLayout();
         layout.setResponsiveSteps(
                 new FormLayout.ResponsiveStep("0", 1),
-                new FormLayout.ResponsiveStep("36em", 2),
+                new FormLayout.ResponsiveStep("18em", 2),
                 new FormLayout.ResponsiveStep("64em", 3));
         return layout;
     }
@@ -349,7 +348,7 @@ public class BuyRentCalculatorForm extends VerticalLayout implements CalculatorF
         final FormLayout layout = new FormLayout();
         layout.setResponsiveSteps(
                 new FormLayout.ResponsiveStep("0", 1),
-                new FormLayout.ResponsiveStep("36em", 2));
+                new FormLayout.ResponsiveStep("18em", 2));
         return layout;
     }
 
@@ -370,7 +369,7 @@ public class BuyRentCalculatorForm extends VerticalLayout implements CalculatorF
 
     private static Span secondaryText(String text) {
         final Span span = new Span(text);
-        span.getStyle().setColor("var(--vaadin-secondary-text-color, #71717a)");
+        span.addClassName("muted-text");
         return span;
     }
 

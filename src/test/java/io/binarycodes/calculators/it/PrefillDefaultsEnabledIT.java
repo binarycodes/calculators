@@ -28,7 +28,7 @@ class PrefillDefaultsEnabledIT extends SpringPlaywrightIT {
     @Test
     @DisplayName("The loan form opens on the sample scenario, with Reset offered")
     void loanForm_opensPrefilled_andOffersReset() {
-        NumberFieldElement.getByLabel(page, "Interest Rate").assertValue("8.5");
+        NumberFieldElement.getByLabel(page, "Interest rate").assertValue("8.5");
 
         assertThat(page.getByRole(AriaRole.BUTTON, new GetByRoleOptions().setName("Reset")))
                 .isVisible();
@@ -37,10 +37,10 @@ class PrefillDefaultsEnabledIT extends SpringPlaywrightIT {
     @Test
     @DisplayName("Reset restores the per-currency defaults over an edit")
     void reset_restoresDefaults() {
-        NumberFieldElement.getByLabel(page, "Interest Rate").setValue("11.25");
+        NumberFieldElement.getByLabel(page, "Interest rate").setValue("11.25");
 
         page.getByRole(AriaRole.BUTTON, new GetByRoleOptions().setName("Reset")).click();
 
-        NumberFieldElement.getByLabel(page, "Interest Rate").assertValue("8.5");
+        NumberFieldElement.getByLabel(page, "Interest rate").assertValue("8.5");
     }
 }

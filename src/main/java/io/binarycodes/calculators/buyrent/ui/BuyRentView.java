@@ -1,7 +1,6 @@
 package io.binarycodes.calculators.buyrent.ui;
 
 import com.vaadin.flow.component.html.H2;
-import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -13,6 +12,7 @@ import io.binarycodes.calculators.base.money.MoneyFormatter;
 import io.binarycodes.calculators.base.money.SupportedCurrency;
 import io.binarycodes.calculators.base.config.CalculatorSettings;
 import io.binarycodes.calculators.base.prefs.UserPreferences;
+import io.binarycodes.calculators.base.ui.AnswerPanel;
 import io.binarycodes.calculators.base.ui.BaseCalculatorView;
 import io.binarycodes.calculators.base.ui.SummaryCard;
 import io.binarycodes.calculators.buyrent.domain.BuyRentInputs;
@@ -37,12 +37,12 @@ import io.binarycodes.calculators.buyrent.service.BuyRentInputsStore;
 @Menu(title = "Buy vs Rent", icon = "vaadin:home", order = 6)
 public class BuyRentView extends BaseCalculatorView<BuyRentInputs, BuyRentCalculatorForm> {
 
-    private final SummaryCard monthlyCostBuyCard = new SummaryCard(getTranslation("summary.buyrent.monthlyCostBuy"), VaadinIcon.HOME.create());
-    private final SummaryCard monthlyCostRentCard = new SummaryCard(getTranslation("summary.buyrent.monthlyCostRent"), VaadinIcon.KEY_O.create());
-    private final SummaryCard cashFlowCrossoverCard = new SummaryCard(getTranslation("summary.buyrent.cashFlowCrossover"), VaadinIcon.EXCHANGE.create());
-    private final SummaryCard breakEvenCard = new SummaryCard(getTranslation("summary.buyrent.breakEven"), VaadinIcon.SCALE.create());
-    private final SummaryCard netWorthBuyCard = new SummaryCard(getTranslation("summary.buyrent.netWorthBuy"), VaadinIcon.HOME_O.create());
-    private final SummaryCard netWorthRentCard = new SummaryCard(getTranslation("summary.buyrent.netWorthRent"), VaadinIcon.CHART_LINE.create());
+    private final SummaryCard monthlyCostBuyCard = new SummaryCard(getTranslation("summary.buyrent.monthlyCostBuy"));
+    private final SummaryCard monthlyCostRentCard = new SummaryCard(getTranslation("summary.buyrent.monthlyCostRent"));
+    private final SummaryCard cashFlowCrossoverCard = new SummaryCard(getTranslation("summary.buyrent.cashFlowCrossover"));
+    private final SummaryCard breakEvenCard = new SummaryCard(getTranslation("summary.buyrent.breakEven"));
+    private final SummaryCard netWorthBuyCard = new SummaryCard(getTranslation("summary.buyrent.netWorthBuy"));
+    private final SummaryCard netWorthRentCard = new SummaryCard(getTranslation("summary.buyrent.netWorthRent"));
 
     private final BuyRentComparisonChart comparisonChart = new BuyRentComparisonChart();
     private final BuyRentProjectionGrid projectionGrid;
@@ -58,11 +58,11 @@ public class BuyRentView extends BaseCalculatorView<BuyRentInputs, BuyRentCalcul
                 new BuyRentCalculatorForm(preferences), "buyrent", "page.buyrent");
         this.projectionGrid = new BuyRentProjectionGrid(preferences);
 
-        add(buildSummaryRow());
+        addResults(buildAnswerPanel());
         this.chartCard = buildChartCard();
-        add(this.chartCard);
+        addResults(this.chartCard);
         this.projectionCard = buildProjectionCard();
-        add(this.projectionCard);
+        addResults(this.projectionCard);
     }
 
     @Override
@@ -121,17 +121,10 @@ public class BuyRentView extends BaseCalculatorView<BuyRentInputs, BuyRentCalcul
         this.projectionGrid.update(result.rows(), result.breakEvenYear(), result.cashFlowCrossoverYear());
     }
 
-    private HorizontalLayout buildSummaryRow() {
-        final HorizontalLayout summaryRow = new HorizontalLayout(
-                this.monthlyCostBuyCard, this.monthlyCostRentCard, this.cashFlowCrossoverCard,
-                this.breakEvenCard, this.netWorthBuyCard, this.netWorthRentCard);
-        summaryRow.addClassName("summary-row");
-        summaryRow.setWidthFull();
-        summaryRow.setFlexGrow(1,
-                this.monthlyCostBuyCard, this.monthlyCostRentCard, this.cashFlowCrossoverCard,
-                this.breakEvenCard, this.netWorthBuyCard, this.netWorthRentCard);
-        summaryRow.setSpacing(true);
-        return summaryRow;
+    private AnswerPanel buildAnswerPanel() {
+        return new AnswerPanel(this.breakEvenCard,
+                this.cashFlowCrossoverCard, this.monthlyCostBuyCard,
+                this.monthlyCostRentCard, this.netWorthBuyCard, this.netWorthRentCard);
     }
 
     private VerticalLayout buildChartCard() {

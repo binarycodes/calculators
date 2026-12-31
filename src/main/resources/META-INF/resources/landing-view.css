@@ -1,72 +1,121 @@
 /*
- * Layout for the welcome / picker screen at "/". Each calculator is a tile
- * rendered as a Vaadin Card wrapped in a RouterLink so the whole card is
- * clickable. Visuals reuse the semantic colour tokens from colors.css.
+ * The home page: calculators listed by the question each one answers, in two
+ * groups. Every line is a single link, so the whole row is the target.
  */
 
-.landing-view h1 {
-    margin-bottom: 0;
+.landing-view {
+    container: landing / inline-size;
+    padding: 0.5rem 1.75rem 2rem;
 }
 
-/* Responsive tile grid: four per row on desktop, narrowing to one on mobile. */
-.landing-view .landing-grid {
+.landing-view h1 {
+    margin: 0;
+    font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.125rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.landing-subheading {
+    margin: 0 0 1rem;
+    color: var(--color-text-muted);
+}
+
+.landing-groups {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: 1.5rem;
     width: 100%;
 }
 
-@media (max-width: 64rem) {
-    .landing-view .landing-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 36rem) {
-    .landing-view .landing-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-.landing-view a.landing-tile-link {
-    text-decoration: none;
-    color: inherit;
-    display: block;
-}
-
-.landing-view .landing-tile {
-    --vaadin-card-padding: 1.5rem;
+.landing-group {
+    overflow: hidden;
     border: 1px solid var(--color-border);
-    transition: border-color 120ms ease, transform 120ms ease, box-shadow 120ms ease;
-    cursor: pointer;
-    height: 100%;
+    border-radius: var(--radius-surface);
+    background: var(--color-surface);
 }
 
-.landing-view a.landing-tile-link:hover .landing-tile {
-    border-color: var(--color-primary);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-chip);
+.landing-group > h2 {
+    margin: 0;
+    padding: 1.25rem 1.25rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
 }
 
-.landing-view .landing-tile-icon {
+.landing-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 5.5rem;
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: background-color 120ms ease;
+}
+
+.landing-link:hover {
+    background: var(--color-surface-overlay);
+}
+
+.landing-link:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+}
+
+.landing-link-icon {
     display: inline-flex;
-    width: 2.5rem;
-    height: 2.5rem;
+    flex: none;
     align-items: center;
     justify-content: center;
-    border-radius: 0.75rem;
-    background-color: var(--color-primary-soft);
-    color: var(--color-primary-strong);
-    margin-bottom: 1rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-control);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
 }
 
-.landing-view .landing-tile-title {
-    font-size: var(--vaadin-font-size-l, 1.125rem);
-    font-weight: 700;
-    color: var(--color-text);
+.landing-link-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
 }
 
-.landing-view .landing-tile-body {
+.landing-link-question {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.landing-link-name {
     color: var(--color-text-muted);
-    margin: 0.5rem 0 0;
+}
+
+.landing-link-arrow {
+    flex: none;
+    width: 1rem;
+    color: var(--color-text-muted);
+}
+
+@container landing (min-width: 110rem) {
+    .landing-group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .landing-group > h2 {
+        grid-column: 1 / -1;
+    }
+
+    .landing-link:nth-of-type(even) {
+        border-inline-start: 1px solid var(--color-border);
+    }
+}
+
+@media (max-width: 40rem) {
+    .landing-view {
+        padding-inline: 1rem;
+    }
 }

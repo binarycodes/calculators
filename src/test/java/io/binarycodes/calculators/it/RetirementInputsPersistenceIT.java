@@ -27,7 +27,7 @@ class RetirementInputsPersistenceIT extends SpringPlaywrightIT {
     @Test
     @DisplayName("Edited inflation rate survives a full page reload")
     void editedInflationRate_survivesPageReload() {
-        final NumberFieldElement inflation = NumberFieldElement.getByLabel(page, "Inflation Rate");
+        final NumberFieldElement inflation = NumberFieldElement.getByLabel(page, "Inflation rate");
         inflation.setValue("7.5");
         inflation.assertValue("7.5");
 
@@ -50,13 +50,13 @@ class RetirementInputsPersistenceIT extends SpringPlaywrightIT {
         page.reload();
         page.waitForFunction(WAIT_FOR_VAADIN_SCRIPT);
 
-        NumberFieldElement.getByLabel(page, "Inflation Rate").assertValue("7.5");
+        NumberFieldElement.getByLabel(page, "Inflation rate").assertValue("7.5");
     }
 
     @Test
     @DisplayName("Edited inflation rate survives a brand-new session")
     void editedInflationRate_survivesNewSession() {
-        final NumberFieldElement inflation = NumberFieldElement.getByLabel(page, "Inflation Rate");
+        final NumberFieldElement inflation = NumberFieldElement.getByLabel(page, "Inflation rate");
         inflation.setValue("6.25");
         inflation.assertValue("6.25");
 
@@ -77,13 +77,13 @@ class RetirementInputsPersistenceIT extends SpringPlaywrightIT {
         page.reload();
         page.waitForFunction(WAIT_FOR_VAADIN_SCRIPT);
 
-        NumberFieldElement.getByLabel(page, "Inflation Rate").assertValue("6.25");
+        NumberFieldElement.getByLabel(page, "Inflation rate").assertValue("6.25");
     }
 
     @Test
     @DisplayName("Clearing browser storage doesn't resurrect inputs from the session")
     void clearedBrowserStorage_doesNotResurrectFromSession() {
-        final NumberFieldElement inflation = NumberFieldElement.getByLabel(page, "Inflation Rate");
+        final NumberFieldElement inflation = NumberFieldElement.getByLabel(page, "Inflation rate");
         inflation.setValue("9.75");
         inflation.assertValue("9.75");
 
@@ -104,7 +104,7 @@ class RetirementInputsPersistenceIT extends SpringPlaywrightIT {
         page.reload();
         page.waitForFunction(WAIT_FOR_VAADIN_SCRIPT);
 
-        final String restored = NumberFieldElement.getByLabel(page, "Inflation Rate").getValue();
+        final String restored = NumberFieldElement.getByLabel(page, "Inflation rate").getValue();
         assertNotEquals("9.75", restored,
                 "session must not resurrect inputs the browser no longer holds");
     }

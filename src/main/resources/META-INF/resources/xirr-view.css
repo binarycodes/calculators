@@ -11,7 +11,7 @@
     width: 100%;
     box-sizing: border-box;
     padding: var(--vaadin-padding-m, 0.75rem 1rem);
-    border-radius: var(--vaadin-input-field-border-radius, 0.5rem);
+    border-radius: var(--radius-surface);
     border: 1px solid transparent;
     font-size: 1.05rem;
     font-weight: 500;

@@ -35,7 +35,7 @@ final class FormFields {
 
     static IntegerField ageField(String label) {
         final var suffix = new Span(Translations.get("unit.yrs"));
-        suffix.getStyle().setColor("var(--vaadin-secondary-text-color, #71717a)");
+        suffix.addClassName("muted-text");
 
         final var field = new IntegerField(label);
         field.setMin(1);
@@ -53,7 +53,7 @@ final class FormFields {
     static NumberField withPercentageSuffix(NumberField field) {
         if (field.getSuffixComponent() == null) {
             final var suffix = new Span(Translations.get("unit.percent"));
-            suffix.getStyle().setColor("var(--vaadin-secondary-text-color, #71717a)");
+            suffix.addClassName("muted-text");
             field.setSuffixComponent(suffix);
         }
         return field;
@@ -63,7 +63,7 @@ final class FormFields {
         final var formLayout = new FormLayout();
         formLayout.setResponsiveSteps(
                 new FormLayout.ResponsiveStep("0", 1),
-                new FormLayout.ResponsiveStep("36em", 2),
+                new FormLayout.ResponsiveStep("18em", 2),
                 new FormLayout.ResponsiveStep("64em", 3),
                 new FormLayout.ResponsiveStep("90em", 4));
         formLayout.add(fields);
@@ -71,7 +71,6 @@ final class FormFields {
         final var card = new FormCard(title);
         card.add(formLayout);
         card.setWidthFull();
-        card.addClassNames("form-section");
         return card;
     }
 

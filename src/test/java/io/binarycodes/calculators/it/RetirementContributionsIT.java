@@ -29,7 +29,7 @@ class RetirementContributionsIT extends SpringPlaywrightIT {
     @Test
     @DisplayName("Editing a contribution amount updates the corpus-at-retirement card")
     void editingContributionAmount_updatesCorpusAtRetirement() {
-        final Locator corpusCard = summaryCard("Corpus at Retirement");
+        final Locator corpusCard = summaryCard("Corpus at retirement");
         final String before = corpusCard.textContent();
 
         selectFormTab("Investments");

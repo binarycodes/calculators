@@ -214,7 +214,6 @@ public class DebtCalculatorForm extends VerticalLayout implements CalculatorForm
 
         this.debtsCard = new FormCard(Translations.get("section.debt.debts"));
         this.debtsCard.setWidthFull();
-        this.debtsCard.addClassName("form-section");
         this.debtsCard.add(content);
         this.debtsCard.onClear(() -> this.debtsSection.set(List.of()));
         return this.debtsCard;
@@ -228,7 +227,7 @@ public class DebtCalculatorForm extends VerticalLayout implements CalculatorForm
         final FormLayout secondary = new FormLayout();
         secondary.setResponsiveSteps(
                 new FormLayout.ResponsiveStep("0", 1),
-                new FormLayout.ResponsiveStep("36em", 2),
+                new FormLayout.ResponsiveStep("18em", 2),
                 new FormLayout.ResponsiveStep("64em", 3));
         secondary.add(withPercentageSuffix(this.budgetStepUpPct), this.defaultFeePerMonth,
                 withPercentageSuffix(this.inflationRatePct));
@@ -240,7 +239,6 @@ public class DebtCalculatorForm extends VerticalLayout implements CalculatorForm
 
         final FormCard card = new FormCard(Translations.get("section.debt.plan"));
         card.setWidthFull();
-        card.addClassName("form-section");
         card.add(content);
         // A strategy has to be picked for the plan to mean anything, so clearing
         // the card leaves it on the avalanche default rather than unselected.
@@ -264,7 +262,6 @@ public class DebtCalculatorForm extends VerticalLayout implements CalculatorForm
 
         final FormCard card = new FormCard(Translations.get("section.debt.windfalls"));
         card.setWidthFull();
-        card.addClassName("form-section");
         card.add(content);
         card.onClear(() -> this.windfallsSection.set(List.of()));
         return card;
@@ -418,7 +415,7 @@ public class DebtCalculatorForm extends VerticalLayout implements CalculatorForm
             final FormLayout layout = new FormLayout();
             layout.setResponsiveSteps(
                     new FormLayout.ResponsiveStep("0", 1),
-                    new FormLayout.ResponsiveStep("36em", 2));
+                    new FormLayout.ResponsiveStep("18em", 2));
             layout.add(withPercentageSuffix(this.promoAprField), this.promoMonthsField);
 
             final Details advanced = new Details(Translations.get("debt.advanced"), layout);
@@ -606,7 +603,7 @@ public class DebtCalculatorForm extends VerticalLayout implements CalculatorForm
 
     private static Span secondaryText(String text) {
         final Span span = new Span(text);
-        span.getStyle().setColor("var(--vaadin-secondary-text-color, #71717a)");
+        span.addClassName("muted-text");
         return span;
     }
 

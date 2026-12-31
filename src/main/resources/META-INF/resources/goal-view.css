@@ -3,20 +3,7 @@
  * with the retirement view so both calculators feel like the same app.
  */
 
-.goal-view .summary-row {
-    margin-top: 2.5rem;
-}
-
-.goal-view .action-row {
-    margin-top: 0.5rem;
-}
-
 .goal-view vaadin-radio-group.segmented-toggle {
     align-self: flex-start;
 }
 
-.goal-view .subsection-label {
-    font-weight: 600;
-    color: var(--color-text);
-    margin-top: 0.5rem;
-}

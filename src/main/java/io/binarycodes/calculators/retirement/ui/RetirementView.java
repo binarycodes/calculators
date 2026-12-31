@@ -1,7 +1,6 @@
 package io.binarycodes.calculators.retirement.ui;
 
 import com.vaadin.flow.component.html.H2;
-import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -15,6 +14,7 @@ import io.binarycodes.calculators.base.money.MoneyFormatter;
 import io.binarycodes.calculators.base.money.SupportedCurrency;
 import io.binarycodes.calculators.base.config.CalculatorSettings;
 import io.binarycodes.calculators.base.prefs.UserPreferences;
+import io.binarycodes.calculators.base.ui.AnswerPanel;
 import io.binarycodes.calculators.base.ui.BaseCalculatorView;
 import io.binarycodes.calculators.base.ui.SummaryCard;
 import io.binarycodes.calculators.retirement.domain.ProjectionRow;
@@ -49,10 +49,10 @@ public class RetirementView extends BaseCalculatorView<RetirementInputs, Retirem
 
     private static final BigDecimal HEALTHY_CORPUS_MULTIPLIER = BigDecimal.valueOf(5);
 
-    private final SummaryCard corpusAtRetirement   = new SummaryCard(getTranslation("summary.retirement.corpusAtRetirement"), VaadinIcon.WALLET.create());
-    private final SummaryCard expensesAtRetirement = new SummaryCard(getTranslation("summary.retirement.annualExpenses"), VaadinIcon.CART.create());
-    private final SummaryCard lastsUntil           = new SummaryCard(getTranslation("summary.retirement.lastsUntil"), VaadinIcon.HOURGLASS.create());
-    private final SummaryCard finalCorpus          = new SummaryCard(getTranslation("summary.retirement.finalCorpus"), VaadinIcon.FLAG_CHECKERED.create());
+    private final SummaryCard corpusAtRetirement   = new SummaryCard(getTranslation("summary.retirement.corpusAtRetirement"));
+    private final SummaryCard expensesAtRetirement = new SummaryCard(getTranslation("summary.retirement.annualExpenses"));
+    private final SummaryCard lastsUntil           = new SummaryCard(getTranslation("summary.retirement.lastsUntil"));
+    private final SummaryCard finalCorpus          = new SummaryCard(getTranslation("summary.retirement.finalCorpus"));
 
     private final CorpusChart                corpusChart                = new CorpusChart();
     private final ExpensesChart              expensesChart              = new ExpensesChart();
@@ -72,9 +72,9 @@ public class RetirementView extends BaseCalculatorView<RetirementInputs, Retirem
                 new RetirementCalculatorForm(preferences), "retirement", "page.retirement");
         this.projectionGrid = new ProjectionGrid(preferences);
 
-        add(buildSummaryRow());
-        add(buildChartsCard());
-        add(buildProjectionGridCard());
+        addResults(buildAnswerPanel());
+        addResults(buildChartsCard());
+        addResults(buildProjectionGridCard());
     }
 
     @Override
@@ -114,17 +114,10 @@ public class RetirementView extends BaseCalculatorView<RetirementInputs, Retirem
         this.timelineChart.update(RetirementTimeline.build(inputs, result, currency), currency);
     }
 
-    private HorizontalLayout buildSummaryRow() {
-        final HorizontalLayout summaryRow = new HorizontalLayout(
-                this.corpusAtRetirement, this.expensesAtRetirement,
-                this.lastsUntil, this.finalCorpus);
-        summaryRow.addClassName("summary-row");
-        summaryRow.setWidthFull();
-        summaryRow.setFlexGrow(1,
-                this.corpusAtRetirement, this.expensesAtRetirement,
-                this.lastsUntil, this.finalCorpus);
-        summaryRow.setSpacing(true);
-        return summaryRow;
+    private AnswerPanel buildAnswerPanel() {
+        return new AnswerPanel(this.lastsUntil,
+                this.finalCorpus, this.corpusAtRetirement,
+                this.expensesAtRetirement);
     }
 
     private VerticalLayout buildChartsCard() {

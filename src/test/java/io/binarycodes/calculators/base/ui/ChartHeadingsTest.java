@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Every calculator chart shows its own heading so it reads on its own (the
- * investment chart, for instance, is titled "Corpus Build-Up"). These charts
+ * investment chart, for instance, is titled "Corpus build-up"). These charts
  * previously shipped with a blank title; this guards against that regressing.
  */
 class ChartHeadingsTest {

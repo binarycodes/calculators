@@ -46,7 +46,7 @@ class RetirementBenefitsTab extends VerticalLayout implements TabIndicator.Sourc
         setSpacing(true);
         final Span intro = new Span(Translations.get("retirement.benefits.intro"));
 
-        intro.getStyle().setColor("var(--vaadin-secondary-text-color, #71717a)");
+        intro.addClassName("muted-text");
 
         this.rowsContainer.setPadding(false);
         this.rowsContainer.setSpacing(true);
@@ -64,7 +64,6 @@ class RetirementBenefitsTab extends VerticalLayout implements TabIndicator.Sourc
 
         final FormCard card = new FormCard(Translations.get("section.retirement.benefits"));
         card.setWidthFull();
-        card.addClassName("form-section");
         card.add(inner);
         card.onClear(() -> setRetirementBenefits(List.of()));
         add(card);

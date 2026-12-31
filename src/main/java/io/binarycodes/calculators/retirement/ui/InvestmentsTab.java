@@ -128,7 +128,7 @@ class InvestmentsTab extends VerticalLayout implements TabIndicator.Source {
 
         Component buildCard(String title, String introText) {
             final Span intro = new Span(introText);
-            intro.getStyle().setColor("var(--vaadin-secondary-text-color, #71717a)");
+            intro.addClassName("muted-text");
 
             final Button addButton = new Button(Translations.get("retirement.contrib.add"),
                     VaadinIcon.PLUS.create(), event -> add(new Contribution()));

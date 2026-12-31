@@ -1,7 +1,6 @@
 package io.binarycodes.calculators.loan.ui;
 
 import com.vaadin.flow.component.html.H2;
-import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -16,6 +15,7 @@ import io.binarycodes.calculators.base.money.SupportedCurrency;
 import io.binarycodes.calculators.base.i18n.Translations;
 import io.binarycodes.calculators.base.config.CalculatorSettings;
 import io.binarycodes.calculators.base.prefs.UserPreferences;
+import io.binarycodes.calculators.base.ui.AnswerPanel;
 import io.binarycodes.calculators.base.ui.BaseCalculatorView;
 import io.binarycodes.calculators.base.ui.SummaryCard;
 import io.binarycodes.calculators.loan.domain.LoanInputs;
@@ -40,12 +40,12 @@ import io.binarycodes.calculators.loan.service.LoanInputsStore;
 @Menu(title = "Loan / EMI", icon = "vaadin:cash", order = 5)
 public class LoanView extends BaseCalculatorView<LoanInputs, LoanCalculatorForm> {
 
-    private final SummaryCard emiCard = new SummaryCard(getTranslation("summary.loan.monthlyEmi"), VaadinIcon.CALENDAR.create());
-    private final SummaryCard totalInterestCard = new SummaryCard(getTranslation("summary.loan.totalInterest"), VaadinIcon.CHART_LINE.create());
-    private final SummaryCard totalPaymentCard = new SummaryCard(getTranslation("summary.loan.totalPayment"), VaadinIcon.MONEY.create());
-    private final SummaryCard interestSavedCard = new SummaryCard(getTranslation("summary.loan.interestSaved"), VaadinIcon.PIGGY_BANK_COIN.create());
-    private final SummaryCard lowerEmiCard = new SummaryCard(getTranslation("summary.loan.lowerEmi"), VaadinIcon.ARROW_DOWN.create());
-    private final SummaryCard realInterestCard = new SummaryCard(getTranslation("summary.loan.interestToday"), VaadinIcon.TIME_FORWARD.create());
+    private final SummaryCard emiCard = new SummaryCard(getTranslation("summary.loan.monthlyEmi"));
+    private final SummaryCard totalInterestCard = new SummaryCard(getTranslation("summary.loan.totalInterest"));
+    private final SummaryCard totalPaymentCard = new SummaryCard(getTranslation("summary.loan.totalPayment"));
+    private final SummaryCard interestSavedCard = new SummaryCard(getTranslation("summary.loan.interestSaved"));
+    private final SummaryCard lowerEmiCard = new SummaryCard(getTranslation("summary.loan.lowerEmi"));
+    private final SummaryCard realInterestCard = new SummaryCard(getTranslation("summary.loan.interestToday"));
 
     private final LoanBalanceChart balanceChart = new LoanBalanceChart();
     private final LoanPaymentSplitChart paymentSplitChart = new LoanPaymentSplitChart();
@@ -77,11 +77,11 @@ public class LoanView extends BaseCalculatorView<LoanInputs, LoanCalculatorForm>
                 new LoanCalculatorForm(preferences), "loan", "page.loan");
         this.projectionGrid = new LoanProjectionGrid(preferences);
 
-        add(buildSummaryRow());
+        addResults(buildAnswerPanel());
         this.chartCard = buildChartCard();
-        add(this.chartCard);
+        addResults(this.chartCard);
         this.projectionCard = buildProjectionCard();
-        add(this.projectionCard);
+        addResults(this.projectionCard);
     }
 
     @Override
@@ -148,17 +148,10 @@ public class LoanView extends BaseCalculatorView<LoanInputs, LoanCalculatorForm>
         this.projectionGrid.update(reduceEmi ? this.latestResult.reduceEmiRows() : this.latestResult.rows());
     }
 
-    private HorizontalLayout buildSummaryRow() {
-        final HorizontalLayout summaryRow = new HorizontalLayout(
-                this.emiCard, this.totalInterestCard, this.totalPaymentCard,
+    private AnswerPanel buildAnswerPanel() {
+        return new AnswerPanel(this.emiCard,
+                this.totalInterestCard, this.totalPaymentCard,
                 this.interestSavedCard, this.lowerEmiCard, this.realInterestCard);
-        summaryRow.addClassName("summary-row");
-        summaryRow.setWidthFull();
-        summaryRow.setFlexGrow(1,
-                this.emiCard, this.totalInterestCard, this.totalPaymentCard,
-                this.interestSavedCard, this.lowerEmiCard, this.realInterestCard);
-        summaryRow.setSpacing(true);
-        return summaryRow;
     }
 
     private VerticalLayout buildChartCard() {

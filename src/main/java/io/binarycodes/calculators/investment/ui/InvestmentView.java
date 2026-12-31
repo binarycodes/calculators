@@ -1,7 +1,6 @@
 package io.binarycodes.calculators.investment.ui;
 
 import com.vaadin.flow.component.html.H2;
-import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -12,6 +11,7 @@ import io.binarycodes.calculators.base.money.MoneyFormatter;
 import io.binarycodes.calculators.base.money.SupportedCurrency;
 import io.binarycodes.calculators.base.config.CalculatorSettings;
 import io.binarycodes.calculators.base.prefs.UserPreferences;
+import io.binarycodes.calculators.base.ui.AnswerPanel;
 import io.binarycodes.calculators.base.ui.BaseCalculatorView;
 import io.binarycodes.calculators.base.ui.SummaryCard;
 import io.binarycodes.calculators.investment.domain.InvestmentInputs;
@@ -30,10 +30,10 @@ import io.binarycodes.calculators.investment.service.InvestmentInputsStore;
 @Menu(title = "Investment", icon = "vaadin:coin-piles", order = 4)
 public class InvestmentView extends BaseCalculatorView<InvestmentInputs, InvestmentCalculatorForm> {
 
-    private final SummaryCard investedCard = new SummaryCard(getTranslation("summary.investment.totalInvested"), VaadinIcon.WALLET.create());
-    private final SummaryCard maturityCard = new SummaryCard(getTranslation("summary.investment.maturityValue"), VaadinIcon.TRENDING_UP.create());
-    private final SummaryCard netCard = new SummaryCard(getTranslation("summary.investment.netAfterTax"), VaadinIcon.MONEY.create());
-    private final SummaryCard buyingPowerCard = new SummaryCard(getTranslation("summary.investment.buyingPower"), VaadinIcon.CART.create());
+    private final SummaryCard investedCard = new SummaryCard(getTranslation("summary.investment.totalInvested"));
+    private final SummaryCard maturityCard = new SummaryCard(getTranslation("summary.investment.maturityValue"));
+    private final SummaryCard netCard = new SummaryCard(getTranslation("summary.investment.netAfterTax"));
+    private final SummaryCard buyingPowerCard = new SummaryCard(getTranslation("summary.investment.buyingPower"));
 
     private final InvestmentGrowthChart chart = new InvestmentGrowthChart();
     private final InvestmentProjectionGrid projectionGrid;
@@ -49,11 +49,11 @@ public class InvestmentView extends BaseCalculatorView<InvestmentInputs, Investm
                 new InvestmentCalculatorForm(preferences), "investment", "page.investment");
         this.projectionGrid = new InvestmentProjectionGrid(preferences);
 
-        add(buildSummaryRow());
+        addResults(buildAnswerPanel());
         this.chartCard = buildChartCard();
-        add(this.chartCard);
+        addResults(this.chartCard);
         this.projectionCard = buildProjectionCard();
-        add(this.projectionCard);
+        addResults(this.projectionCard);
     }
 
     @Override
@@ -88,15 +88,10 @@ public class InvestmentView extends BaseCalculatorView<InvestmentInputs, Investm
         this.projectionGrid.update(result.rows());
     }
 
-    private HorizontalLayout buildSummaryRow() {
-        final HorizontalLayout summaryRow = new HorizontalLayout(
-                this.investedCard, this.maturityCard, this.netCard, this.buyingPowerCard);
-        summaryRow.addClassName("summary-row");
-        summaryRow.setWidthFull();
-        summaryRow.setFlexGrow(1,
-                this.investedCard, this.maturityCard, this.netCard, this.buyingPowerCard);
-        summaryRow.setSpacing(true);
-        return summaryRow;
+    private AnswerPanel buildAnswerPanel() {
+        return new AnswerPanel(this.netCard,
+                this.investedCard, this.maturityCard,
+                this.buyingPowerCard);
     }
 
     private VerticalLayout buildChartCard() {
