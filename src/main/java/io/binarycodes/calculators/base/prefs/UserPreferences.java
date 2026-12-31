@@ -66,6 +66,9 @@ public class UserPreferences {
      */
     public void loadFromBrowser(Runnable onLoaded) {
         if (this.loaded) {
+            // Preferences outlive the page within a session, but a reload starts
+            // with a bare document, so the theme class has to be put back.
+            applyToClient();
             if (onLoaded != null) {
                 onLoaded.run();
             }
