@@ -20,7 +20,7 @@
         <vaadin.version>25.3.4</vaadin.version>
         <icu4j.version>78.3</icu4j.version>
         <dramafinder.version>1.1.1</dramafinder.version>
-        <playwright.version>1.61.0</playwright.version>
+        <playwright.version>1.66.1</playwright.version>
         <jacoco.version>0.8.16</jacoco.version>
         <headless>true</headless>
     </properties>
