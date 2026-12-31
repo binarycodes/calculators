@@ -169,7 +169,7 @@ public class LoanCalculatorForm extends VerticalLayout implements CalculatorForm
         final FormLayout layout = new FormLayout();
         layout.setResponsiveSteps(
                 new FormLayout.ResponsiveStep("0", 1),
-                new FormLayout.ResponsiveStep("36em", 2));
+                new FormLayout.ResponsiveStep("18em", 2));
         layout.add(this.tenureYears, this.tenureMonths);
         layout.setWidthFull();
         return card(Translations.get("section.duration"), layout);
@@ -200,7 +200,6 @@ public class LoanCalculatorForm extends VerticalLayout implements CalculatorForm
                 stepUpFields);
 
         final TabSheet tabs = new TabSheet();
-        tabs.addClassName("prepay-tabs");
         tabs.setWidthFull();
         tabs.add(new Tab(new Span(Translations.get("loan.tab.extraPayment")), this.extraPaymentDot), extraPayment);
         tabs.add(new Tab(new Span(Translations.get("loan.tab.extraEmis")), this.extraEmisDot), extraEmis);
@@ -234,7 +233,7 @@ public class LoanCalculatorForm extends VerticalLayout implements CalculatorForm
         final FormLayout layout = new FormLayout();
         layout.setResponsiveSteps(
                 new FormLayout.ResponsiveStep("0", 1),
-                new FormLayout.ResponsiveStep("36em", 2));
+                new FormLayout.ResponsiveStep("18em", 2));
         return layout;
     }
 
@@ -321,7 +320,6 @@ public class LoanCalculatorForm extends VerticalLayout implements CalculatorForm
         final FormCard card = new FormCard(title);
         card.add(content);
         card.setWidthFull();
-        card.addClassName("form-section");
         return card;
     }
 
@@ -329,7 +327,7 @@ public class LoanCalculatorForm extends VerticalLayout implements CalculatorForm
         final FormLayout layout = new FormLayout();
         layout.setResponsiveSteps(
                 new FormLayout.ResponsiveStep("0", 1),
-                new FormLayout.ResponsiveStep("36em", 2),
+                new FormLayout.ResponsiveStep("18em", 2),
                 new FormLayout.ResponsiveStep("64em", 3));
         return layout;
     }
@@ -378,7 +376,7 @@ public class LoanCalculatorForm extends VerticalLayout implements CalculatorForm
 
     private static Span secondaryText(String text) {
         final Span span = new Span(text);
-        span.getStyle().setColor("var(--vaadin-secondary-text-color, #71717a)");
+        span.addClassName("muted-text");
         return span;
     }
 }

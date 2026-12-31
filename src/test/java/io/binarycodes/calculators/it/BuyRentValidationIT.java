@@ -23,8 +23,8 @@ class BuyRentValidationIT extends SpringPlaywrightIT {
     @Test
     @DisplayName("A horizon shorter than the loan term is flagged invalid")
     void horizonShorterThanLoanTerm_isFlaggedInvalid() {
-        final IntegerFieldElement loanTerm = IntegerFieldElement.getByLabel(page, "Loan Term");
-        final IntegerFieldElement horizon = IntegerFieldElement.getByLabel(page, "Analysis Horizon");
+        final IntegerFieldElement loanTerm = IntegerFieldElement.getByLabel(page, "Loan term");
+        final IntegerFieldElement horizon = IntegerFieldElement.getByLabel(page, "Analysis horizon");
 
         loanTerm.setValue("20");
         horizon.setValue("10");

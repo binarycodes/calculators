@@ -6,7 +6,7 @@
  * also recolours the matching legend swatch, keeping bars and legend in sync.
  *
  * Series order in LoanPaymentSplitChart fixes the mapping:
- *   0 = principal (primary), 1 = interest (danger), 2 = prepayment (success).
+ *   0 = principal (primary), 1 = interest (accent), 2 = prepayment (secondary).
  */
 
 :host(.loan-payment-split) .highcharts-color-0 {
@@ -15,11 +15,11 @@
 }
 
 :host(.loan-payment-split) .highcharts-color-1 {
-    fill: var(--chart-danger-color);
-    stroke: var(--chart-danger-color);
+    fill: var(--chart-accent-color);
+    stroke: var(--chart-accent-color);
 }
 
 :host(.loan-payment-split) .highcharts-color-2 {
-    fill: var(--chart-success-color);
-    stroke: var(--chart-success-color);
+    fill: var(--chart-secondary-color);
+    stroke: var(--chart-secondary-color);
 }

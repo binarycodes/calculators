@@ -1,6 +1,6 @@
 /*
  * Buy vs Rent comparison chart. Buy equity uses the primary colour; rent
- * portfolio uses the success colour, so buy = blue and rent = green at a glance.
+ * portfolio uses the accent colour.
  */
 
 :host(.buyrent-chart) {
@@ -10,7 +10,7 @@
     }
 
     & .buyrent-rent > .highcharts-graph {
-        stroke: var(--chart-success-color);
+        stroke: var(--chart-accent-color);
         stroke-width: 3px;
     }
 }

@@ -130,7 +130,7 @@ live OIDC principal.
 **Create:** the `persistence/**` package above; `application-persistence.properties`;
 `META-INF/spring.factories` (EnvironmentPostProcessor); one Flyway migration
 `db/migration/V1__saved_scenario.sql`; new keys in `translations.properties`
-(`menu.saved`, `landing.blurb.saved`, `save.*`, `saved.*`, `auth.*`).
+(`menu.saved`, `landing.question.saved`, `save.*`, `saved.*`, `auth.*`).
 
 **Change (small, additive):**
 - `pom.xml` — add `spring-boot-starter-data-jpa`, `org.postgresql:postgresql`,

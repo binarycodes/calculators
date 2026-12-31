@@ -19,6 +19,7 @@ import io.binarycodes.calculators.base.money.MoneyFormatter;
 import io.binarycodes.calculators.base.money.SupportedCurrency;
 import io.binarycodes.calculators.base.config.CalculatorSettings;
 import io.binarycodes.calculators.base.prefs.UserPreferences;
+import io.binarycodes.calculators.base.ui.AnswerPanel;
 import io.binarycodes.calculators.base.ui.BaseCalculatorView;
 import io.binarycodes.calculators.base.ui.SummaryCard;
 import io.binarycodes.calculators.irr.domain.XirrInputs;
@@ -50,10 +51,10 @@ import java.util.stream.Collectors;
 @Menu(title = "IRR / XIRR", icon = "vaadin:chart-line", order = 7)
 public class XirrView extends BaseCalculatorView<XirrInputs, XirrCalculatorForm> {
 
-    private final SummaryCard rateCard = new SummaryCard(getTranslation("summary.xirr.rate"), VaadinIcon.TRENDING_UP.create());
-    private final SummaryCard investedCard = new SummaryCard(getTranslation("summary.xirr.invested"), VaadinIcon.MONEY_DEPOSIT.create());
-    private final SummaryCard withdrawnCard = new SummaryCard(getTranslation("summary.xirr.withdrawn"), VaadinIcon.MONEY_WITHDRAW.create());
-    private final SummaryCard netCard = new SummaryCard(getTranslation("summary.xirr.net"), VaadinIcon.SCALE.create());
+    private final SummaryCard rateCard = new SummaryCard(getTranslation("summary.xirr.rate"));
+    private final SummaryCard investedCard = new SummaryCard(getTranslation("summary.xirr.invested"));
+    private final SummaryCard withdrawnCard = new SummaryCard(getTranslation("summary.xirr.withdrawn"));
+    private final SummaryCard netCard = new SummaryCard(getTranslation("summary.xirr.net"));
 
     private final Span warningMessage = new Span();
     private final Div warningBanner = new Div(warningIcon(), this.warningMessage);
@@ -77,12 +78,12 @@ public class XirrView extends BaseCalculatorView<XirrInputs, XirrCalculatorForm>
         this.warningBanner.addClassNames("xirr-banner", "warning");
         this.warningBanner.setVisible(false);
 
-        add(this.warningBanner);
-        add(buildSummaryRow());
+        addResults(this.warningBanner);
+        addResults(buildAnswerPanel());
         this.chartsCard = buildChartsCard();
-        add(this.chartsCard);
+        addResults(this.chartsCard);
         this.gridCard = buildGridCard();
-        add(this.gridCard);
+        addResults(this.gridCard);
     }
 
     @Override
@@ -130,14 +131,10 @@ public class XirrView extends BaseCalculatorView<XirrInputs, XirrCalculatorForm>
         this.cashflowGrid.update(result.cashflows(), currency);
     }
 
-    private HorizontalLayout buildSummaryRow() {
-        final HorizontalLayout summaryRow = new HorizontalLayout(
-                this.rateCard, this.investedCard, this.withdrawnCard, this.netCard);
-        summaryRow.addClassName("summary-row");
-        summaryRow.setWidthFull();
-        summaryRow.setFlexGrow(1, this.rateCard, this.investedCard, this.withdrawnCard, this.netCard);
-        summaryRow.setSpacing(true);
-        return summaryRow;
+    private AnswerPanel buildAnswerPanel() {
+        return new AnswerPanel(this.rateCard,
+                this.investedCard, this.withdrawnCard,
+                this.netCard);
     }
 
     private VerticalLayout buildChartsCard() {

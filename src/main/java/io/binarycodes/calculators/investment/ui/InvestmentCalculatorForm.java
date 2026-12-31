@@ -172,16 +172,13 @@ public class InvestmentCalculatorForm extends VerticalLayout implements Calculat
     }
 
     private Component buildInvestmentTimeCard() {
-        final Span intro = new Span(Translations.get("investment.investTime.hint"));
-        intro.addClassName("subsection-hint");
-
         this.horizonFields.setResponsiveSteps(
                 new FormLayout.ResponsiveStep("0", 1),
-                new FormLayout.ResponsiveStep("36em", 2));
+                new FormLayout.ResponsiveStep("18em", 2));
         this.horizonFields.setWidthFull();
 
         final FormCard card = card(Translations.get("section.investment.investmentTime"),
-                intro, this.horizonMode, this.horizonFields);
+                this.horizonMode, this.horizonFields);
         // Only the selected mode's fields are attached, so blank all of them
         // explicitly and put the mode back on Years.
         card.onClear(() -> {
@@ -203,7 +200,7 @@ public class InvestmentCalculatorForm extends VerticalLayout implements Calculat
         final FormLayout holdLayout = new FormLayout();
         holdLayout.setResponsiveSteps(
                 new FormLayout.ResponsiveStep("0", 1),
-                new FormLayout.ResponsiveStep("36em", 2));
+                new FormLayout.ResponsiveStep("18em", 2));
         holdLayout.add(this.holdYears, this.holdMonths);
         holdLayout.setWidthFull();
 
@@ -218,7 +215,6 @@ public class InvestmentCalculatorForm extends VerticalLayout implements Calculat
         final FormCard card = new FormCard(title);
         card.add(content);
         card.setWidthFull();
-        card.addClassName("form-section");
         return card;
     }
 
@@ -435,7 +431,7 @@ public class InvestmentCalculatorForm extends VerticalLayout implements Calculat
         final FormLayout layout = new FormLayout();
         layout.setResponsiveSteps(
                 new FormLayout.ResponsiveStep("0", 1),
-                new FormLayout.ResponsiveStep("36em", 2),
+                new FormLayout.ResponsiveStep("18em", 2),
                 new FormLayout.ResponsiveStep("64em", 3));
         return layout;
     }
@@ -503,7 +499,7 @@ public class InvestmentCalculatorForm extends VerticalLayout implements Calculat
 
     private static Span secondaryText(String text) {
         final Span span = new Span(text);
-        span.getStyle().setColor("var(--vaadin-secondary-text-color, #71717a)");
+        span.addClassName("muted-text");
         return span;
     }
 }

@@ -25,7 +25,7 @@ import java.util.Optional;
 
 /**
  * Common scaffolding for every calculator screen: the title header (with the
- * Share button), the input form, the Calculate / Reset action row, and the full
+ * Share button), the input form, the Reset / Clear action row, and the full
  * persistence + shareable-link lifecycle. Subclasses add their own summary
  * cards, charts, and grids after {@code super(...)} and implement
  * {@link #updateResults()} to render a fresh calculation.
@@ -47,6 +47,7 @@ public abstract class BaseCalculatorView<I, F extends Component & CalculatorForm
     private final String titleKey;
 
     private final ShareLinkButton shareButton;
+    private final CalculatorWorkbench workbench;
 
     /** A {@code ?s=} share token captured on entry, consumed once inputs have loaded. */
     private String pendingShareToken;
@@ -77,12 +78,14 @@ public abstract class BaseCalculatorView<I, F extends Component & CalculatorForm
         this.titleKey = titleKey;
         this.shareButton = new ShareLinkButton(getTranslation(titleKey));
 
-        addClassName(routeSegment + "-view");
+        this.workbench = new CalculatorWorkbench(form, buildActionRow());
+
+        addClassNames("calculator-view", routeSegment + "-view");
         setWidthFull();
         setPadding(true);
         setSpacing(true);
 
-        add(buildHeader(getTranslation(titleKey)), form, buildActionRow());
+        add(buildHeader(getTranslation(titleKey)), this.workbench);
 
         // Persist and recalculate on any field change; skip the initial run that
         // fires with the form's empty starting state before onAttach loads inputs.
@@ -95,6 +98,11 @@ public abstract class BaseCalculatorView<I, F extends Component & CalculatorForm
         });
 
         preferences.addChangeListener(ignored -> onPreferencesChanged());
+    }
+
+    /** Append summary cards, charts, and grids to the results column, in reading order. */
+    protected final void addResults(Component... resultComponents) {
+        this.workbench.addResults(resultComponents);
     }
 
     /** Render the summary cards, charts, and grids from the current (valid) form state. */
@@ -136,13 +144,10 @@ public abstract class BaseCalculatorView<I, F extends Component & CalculatorForm
     }
 
     private HorizontalLayout buildActionRow() {
-        final Button calculateButton = new Button(getTranslation("action.calculate"), event -> recalculate());
-        calculateButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
-
         final Button clearButton = new Button(getTranslation("action.clear"), event -> clearInputs());
         clearButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
 
-        final HorizontalLayout primaryActions = new HorizontalLayout(calculateButton);
+        final HorizontalLayout primaryActions = new HorizontalLayout();
         primaryActions.setSpacing(true);
 
         // Reset restores the per-currency defaults; Clear blanks the form entirely.

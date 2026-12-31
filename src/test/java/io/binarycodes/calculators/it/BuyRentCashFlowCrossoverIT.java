@@ -15,7 +15,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 /**
  * End-to-end coverage for the Buy vs Rent cash-flow crossover: shortening the
  * loan term makes owning cheaper to hold once the EMI clears, which must surface
- * both as the "Cheaper to Own From" summary card and as a highlighted row in the
+ * both as the "Cheaper to own from" summary card and as a highlighted row in the
  * year-by-year projection grid.
  */
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
@@ -34,9 +34,9 @@ class BuyRentCashFlowCrossoverIT extends SpringPlaywrightIT {
         // below the risen rent — so owning becomes cheaper to hold soon after.
         // Editing the loan term must drive the Signal recompute and populate the
         // crossover card with a concrete year.
-        IntegerFieldElement.getByLabel(page, "Loan Term").setValue("5");
+        IntegerFieldElement.getByLabel(page, "Loan term").setValue("5");
 
-        final Locator crossoverCard = summaryCard("Cheaper to Own From");
+        final Locator crossoverCard = summaryCard("Cheaper to own from");
         assertThat(crossoverCard).isVisible();
         assertThat(crossoverCard).containsText("Year");
     }

@@ -31,8 +31,8 @@ class InvestmentFrequencyIT extends SpringPlaywrightIT {
     void frequencyDropdown_offersAllFourOptions() {
         contributionFrequency().getLocator().locator("vaadin-select-value-button").click();
 
-        for (final String option : new String[]{"Monthly", "Quarterly", "Half-Yearly", "Yearly"}) {
-            // Exact match — "Yearly" would otherwise also match "Half-Yearly".
+        for (final String option : new String[]{"Monthly", "Quarterly", "Half-yearly", "Yearly"}) {
+            // Exact match — "Yearly" would otherwise also match "Half-yearly".
             assertThat(page.getByRole(AriaRole.OPTION,
                     new GetByRoleOptions().setName(option).setExact(true)))
                     .isVisible();
@@ -42,7 +42,7 @@ class InvestmentFrequencyIT extends SpringPlaywrightIT {
     @Test
     @DisplayName("Switching to Quarterly recomputes Total Invested")
     void switchingToQuarterly_recomputesTotalInvested() {
-        final Locator totalInvested = summaryCard("Total Invested");
+        final Locator totalInvested = summaryCard("Total invested");
         final String before = totalInvested.textContent();
 
         // Default is Monthly; a quarterly cadence contributes a third as often,

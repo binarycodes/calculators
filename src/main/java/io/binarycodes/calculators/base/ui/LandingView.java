@@ -1,13 +1,14 @@
 package io.binarycodes.calculators.base.ui;
 
 import com.vaadin.flow.component.Component;
-import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Paragraph;
+import com.vaadin.flow.component.html.Section;
 import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
-import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
@@ -19,9 +20,9 @@ import io.binarycodes.calculators.base.i18n.Translations;
 
 /**
  * Landing page that introduces the calculators in the app and lets the user
- * pick one. Tiles are populated from the {@code @Menu}-annotated routes so a
- * new calculator only needs an annotation to show up here — no edits to this
- * file required.
+ * pick one by the question it answers. Links are populated from the
+ * {@code @Menu}-annotated routes, so a new calculator appears here without
+ * edits to this file.
  */
 @Route("")
 @AnonymousAllowed
@@ -33,22 +34,16 @@ public class LandingView extends VerticalLayout implements HasDynamicTitle {
         setPadding(true);
         setSpacing(true);
 
-        add(new H1(getTranslation("app.name")));
-        add(new Paragraph(getTranslation("landing.subheading")));
+        final Paragraph subheading = new Paragraph(getTranslation("landing.subheading"));
+        subheading.addClassName("landing-subheading");
+        add(new H1(getTranslation("landing.heading")), subheading);
 
-        // A responsive CSS grid — four tiles per row on desktop, collapsing to
-        // one per row on mobile (see landing-view.css).
-        final Div cards = new Div();
-        cards.addClassName("landing-grid");
-
-        for (final MenuEntry entry : MenuConfiguration.getMenuEntries()) {
-            // Skip the entry that points back to this landing page.
-            if (entry.menuClass() == LandingView.class) {
-                continue;
-            }
-            cards.add(tile(entry));
+        final Div groups = new Div();
+        groups.addClassName("landing-groups");
+        for (final CalculatorGroup group : CalculatorGroup.values()) {
+            groups.add(section(group));
         }
-        add(cards);
+        add(groups);
     }
 
     @Override
@@ -56,30 +51,35 @@ public class LandingView extends VerticalLayout implements HasDynamicTitle {
         return getTranslation("app.name");
     }
 
-    private static Component tile(MenuEntry entry) {
-        final Span iconWrapper = new Span(iconFor(entry.icon()));
-        iconWrapper.addClassName("landing-tile-icon");
+    private Component section(CalculatorGroup group) {
+        final Section section = new Section(new H2(getTranslation(group.titleKey())));
+        section.addClassName("landing-group");
+        MenuConfiguration.getMenuEntries().stream()
+                .filter(entry -> entry.menuClass() != LandingView.class)
+                .filter(entry -> CalculatorGroup.forRoute(MenuTitles.stripLeadingSlash(entry.path())) == group)
+                .map(LandingView::calculatorLink)
+                .forEach(section::add);
+        return section;
+    }
 
-        final Span heading = new Span(MenuTitles.titleFor(entry));
-        heading.addClassName("landing-tile-title");
+    private static Component calculatorLink(MenuEntry entry) {
+        final Span icon = new Span(iconFor(entry.icon()));
+        icon.addClassName("landing-link-icon");
 
-        final Paragraph body = new Paragraph(blurbFor(entry.path()));
-        body.addClassName("landing-tile-body");
+        final Span question = new Span(questionFor(entry));
+        question.addClassName("landing-link-question");
+        final Span name = new Span(MenuTitles.titleFor(entry));
+        name.addClassName("landing-link-name");
+        final Div text = new Div(question, name);
+        text.addClassName("landing-link-text");
 
-        final VerticalLayout content = new VerticalLayout(iconWrapper, heading, body);
-        content.setPadding(false);
-        content.setSpacing(false);
-        content.setAlignItems(FlexComponent.Alignment.START);
-
-        final Card card = new Card();
-        card.add(content);
-        card.addClassName("landing-tile");
-        card.setWidthFull();
+        final Icon arrow = VaadinIcon.ARROW_RIGHT.create();
+        arrow.addClassName("landing-link-arrow");
 
         final RouterLink link = new RouterLink();
         link.setRoute(entry.menuClass());
-        link.add(card);
-        link.addClassName("landing-tile-link");
+        link.add(icon, text, arrow);
+        link.addClassName("landing-link");
         return link;
     }
 
@@ -96,9 +96,9 @@ public class LandingView extends VerticalLayout implements HasDynamicTitle {
         return VaadinIcon.CIRCLE.create();
     }
 
-    static String blurbFor(String path) {
-        final String key = "landing.blurb." + MenuTitles.stripLeadingSlash(path);
+    private static String questionFor(MenuEntry entry) {
+        final String key = "landing.question." + MenuTitles.stripLeadingSlash(entry.path());
         final String translated = Translations.get(key);
-        return translated.equals(key) ? "" : translated;
+        return translated.equals(key) ? MenuTitles.titleFor(entry) : translated;
     }
 }

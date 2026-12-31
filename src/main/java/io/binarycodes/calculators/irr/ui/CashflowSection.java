@@ -197,7 +197,7 @@ class CashflowSection extends VerticalLayout implements TabIndicator.Source {
 
     private static Span secondary(String text) {
         final Span span = new Span(text);
-        span.getStyle().setColor("var(--vaadin-secondary-text-color, #71717a)");
+        span.addClassName("muted-text");
         return span;
     }
 

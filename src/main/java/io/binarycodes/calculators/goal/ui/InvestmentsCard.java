@@ -45,11 +45,10 @@ public class InvestmentsCard extends FormCard {
         this.preferences = preferences;
 
         setWidthFull();
-        addClassName("form-section");
         addClassName("investments-card");
 
         final Span intro = new Span(Translations.get("goal.investments.intro"));
-        intro.getStyle().setColor("var(--vaadin-secondary-text-color, #71717a)");
+        intro.addClassName("muted-text");
 
         this.rowsContainer.setPadding(false);
         this.rowsContainer.setSpacing(true);
@@ -192,7 +191,7 @@ public class InvestmentsCard extends FormCard {
         private static NumberField percentage(String label) {
             final NumberField field = PercentageField.create(label);
             final Span suffix = new Span(Translations.get("unit.percent"));
-            suffix.getStyle().setColor("var(--vaadin-secondary-text-color, #71717a)");
+            suffix.addClassName("muted-text");
             field.setSuffixComponent(suffix);
             return field;
         }

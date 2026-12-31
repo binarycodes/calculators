@@ -1,3 +1,8 @@
+/*
+ * Turns a radio group into a segmented control. It stays a real radio group, so
+ * arrow keys and screen-reader semantics keep working.
+ */
+
 vaadin-radio-group.segmented-toggle vaadin-radio-button::part(radio) {
     display: none;
 }
@@ -15,8 +20,8 @@ vaadin-radio-group.segmented-toggle {
     --vaadin-gap-xs: 0.125rem;
 
     background-color: var(--radio-pill-background);
-    padding: 0.25rem;
-    border-radius: 999px;
+    padding: 0.1875rem;
+    border-radius: 0.6875rem;
 }
 
 vaadin-radio-group.segmented-toggle::part(group-field) {
@@ -26,11 +31,12 @@ vaadin-radio-group.segmented-toggle::part(group-field) {
 
 vaadin-radio-group.segmented-toggle vaadin-radio-button {
     background-color: transparent;
-    border-radius: 999px;
+    border-radius: 0.5rem;
     transition: color 0.12s ease, background-color 0.12s ease;
 
     &[checked] {
         background-color: var(--radio-pill-selected-background);
+        box-shadow: var(--shadow-chip);
     }
 
     /* Colour the label, not the host: Vaadin paints the slotted label via

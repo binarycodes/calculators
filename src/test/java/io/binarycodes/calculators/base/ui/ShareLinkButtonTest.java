@@ -13,7 +13,7 @@ class ShareLinkButtonTest {
 
     @Test
     void set_token_keeps_the_shared_token_current() {
-        final ShareLinkButton button = new ShareLinkButton("Buy vs Rent Calculator");
+        final ShareLinkButton button = new ShareLinkButton("Buy vs rent calculator");
 
         button.setToken("FIRST");
         assertEquals("FIRST", button.shareTokenProperty());

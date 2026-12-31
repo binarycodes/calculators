@@ -1,7 +1,6 @@
 package io.binarycodes.calculators.debt.ui;
 
 import com.vaadin.flow.component.Component;
-import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -15,6 +14,7 @@ import io.binarycodes.calculators.base.money.MoneyFormatter;
 import io.binarycodes.calculators.base.money.SupportedCurrency;
 import io.binarycodes.calculators.base.config.CalculatorSettings;
 import io.binarycodes.calculators.base.prefs.UserPreferences;
+import io.binarycodes.calculators.base.ui.AnswerPanel;
 import io.binarycodes.calculators.base.ui.BaseCalculatorView;
 import io.binarycodes.calculators.base.ui.SummaryCard;
 import io.binarycodes.calculators.debt.domain.DebtPlanInputs;
@@ -43,11 +43,11 @@ import java.math.BigDecimal;
 @Menu(title = "Debt Planner", icon = "vaadin:credit-card", order = 8)
 public class DebtView extends BaseCalculatorView<DebtPlanInputs, DebtCalculatorForm> {
 
-    private final SummaryCard debtFreeCard = new SummaryCard(getTranslation("summary.debt.debtFree"), VaadinIcon.CHECK_CIRCLE.create());
-    private final SummaryCard totalInterestCard = new SummaryCard(getTranslation("summary.debt.totalInterest"), VaadinIcon.MONEY.create());
-    private final SummaryCard interestSavedCard = new SummaryCard(getTranslation("summary.debt.interestSaved"), VaadinIcon.PIGGY_BANK.create());
-    private final SummaryCard timeSavedCard = new SummaryCard(getTranslation("summary.debt.timeSaved"), VaadinIcon.CLOCK.create());
-    private final SummaryCard vsAlternativeCard = new SummaryCard(getTranslation("summary.debt.vsAlternative"), VaadinIcon.EXCHANGE.create());
+    private final SummaryCard debtFreeCard = new SummaryCard(getTranslation("summary.debt.debtFree"));
+    private final SummaryCard totalInterestCard = new SummaryCard(getTranslation("summary.debt.totalInterest"));
+    private final SummaryCard interestSavedCard = new SummaryCard(getTranslation("summary.debt.interestSaved"));
+    private final SummaryCard timeSavedCard = new SummaryCard(getTranslation("summary.debt.timeSaved"));
+    private final SummaryCard vsAlternativeCard = new SummaryCard(getTranslation("summary.debt.vsAlternative"));
 
     private final DebtComparisonChart comparisonChart = new DebtComparisonChart();
     private final DebtProjectionGrid projectionGrid;
@@ -68,11 +68,11 @@ public class DebtView extends BaseCalculatorView<DebtPlanInputs, DebtCalculatorF
         this.projectionGrid = new DebtProjectionGrid(preferences);
         this.monthlyGrid = new DebtMonthlyGrid(preferences);
 
-        add(buildSummaryRow());
+        addResults(buildAnswerPanel());
         this.chartCard = buildChartCard();
-        add(this.chartCard);
+        addResults(this.chartCard);
         this.scheduleCard = buildScheduleCard();
-        add(this.scheduleCard);
+        addResults(this.scheduleCard);
     }
 
     @Override
@@ -164,16 +164,10 @@ public class DebtView extends BaseCalculatorView<DebtPlanInputs, DebtCalculatorF
         return (payoffMonth + 11) / 12;
     }
 
-    private HorizontalLayout buildSummaryRow() {
-        final HorizontalLayout summaryRow = new HorizontalLayout(
-                this.debtFreeCard, this.totalInterestCard, this.interestSavedCard,
+    private AnswerPanel buildAnswerPanel() {
+        return new AnswerPanel(this.debtFreeCard,
+                this.totalInterestCard, this.interestSavedCard,
                 this.timeSavedCard, this.vsAlternativeCard);
-        summaryRow.addClassName("summary-row");
-        summaryRow.setWidthFull();
-        summaryRow.setFlexGrow(1, this.debtFreeCard, this.totalInterestCard, this.interestSavedCard,
-                this.timeSavedCard, this.vsAlternativeCard);
-        summaryRow.setSpacing(true);
-        return summaryRow;
     }
 
     private VerticalLayout buildChartCard() {

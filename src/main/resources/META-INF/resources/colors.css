@@ -1,122 +1,133 @@
+/*
+ * Every raw colour in the app, as semantic tokens. The palette is petrol with a
+ * single marigold highlight; green, amber and red are kept for status. Dark mode
+ * overrides the same names under html.dark, so consumers never branch on theme.
+ */
+
 :root {
-    /* Surfaces ---------------------------------------------------------- */
+    /* Surfaces */
+    --color-page: #f1f5f5;
     --color-surface: #ffffff;
     --color-surface-raised: #ffffff;
-    --color-surface-muted: #f3f4f6;
-    --color-surface-overlay: rgba(15, 23, 42, 0.06);
+    --color-surface-overlay: #e6eded;
 
-    /* Borders ----------------------------------------------------------- */
-    --color-border: #e5e7eb;
-    --color-border-strong: #d4d4d8;
+    /* The dark petrol panels: navigation and the answer. Status colours need
+       lighter steps here than on the page surfaces. */
+    --color-deep: #0d3540;
+    --color-deep-text: #ffffff;
+    --color-deep-text-muted: #b3cbd1;
+    --color-deep-border: rgba(255, 255, 255, 0.16);
+    --color-deep-hover: rgba(255, 255, 255, 0.07);
+    --color-deep-selected: rgba(255, 255, 255, 0.12);
+    --color-deep-highlight: #f2b33d;
+    --color-deep-success: #86d9a8;
+    --color-deep-warning: #f7c667;
+    --color-deep-danger: #ffaaa3;
 
-    /* Text -------------------------------------------------------------- */
-    --color-text: #111827;
-    --color-text-muted: #6b7280;
-    --color-text-subtle: #94a3b8;
+    /* Borders */
+    --color-border: #d5dfe0;
+    --color-border-strong: #b7c6c9;
+    --color-field-border: #7b8d93;
 
-    /* Brand ------------------------------------------------------------- */
-    --color-primary: #2563eb;
-    --color-primary-strong: #1d4ed8;
-    --color-primary-soft: rgba(37, 99, 235, 0.14);
-    --color-focus-ring: rgba(37, 99, 235, 0.55);
+    /* Text */
+    --color-text: #10242a;
+    --color-text-muted: #51656c;
+    --color-text-subtle: #5f7379;
 
-    /* Segmented toggle / radio pill. The selected fill stays a saturated blue in
-       both themes (it must NOT lighten like --color-primary does in dark mode) so
-       the white label keeps a readable contrast (~5:1). */
+    /* Brand. --color-brand is a fill that carries white text in both themes;
+       --color-primary is the readable text and icon step. */
+    --color-brand: #0b6478;
+    --color-primary: #0b6478;
+    --color-primary-strong: #084c5c;
+    --color-primary-soft: #dcebee;
+
+    /* Segmented toggle */
     --radio-pill-background: var(--color-surface-overlay);
     --radio-pill-text: var(--color-text-muted);
-    --radio-pill-selected-background: #2563eb;
-    --radio-pill-selected-text: #ffffff;
+    --radio-pill-selected-background: var(--color-surface);
+    --radio-pill-selected-text: var(--color-text);
 
-    /* Status — text ----------------------------------------------------- */
-    --color-danger-text: #b91c1c;
-    --color-warning-text: #b45309;
-    --color-success-text: #047857;
-    --color-accent-text: #0f766e;
+    /* Status text */
+    --color-danger-text: #b3261e;
+    --color-warning-text: #8a5300;
+    --color-success-text: #1b6b41;
+    --color-accent-text: #6a4796;
 
-    /* Status — background tints (translucent so they layer over any surface) */
-    --color-danger-bg: color-mix(in srgb, var(--color-danger-text) 14%, transparent);
+    /* Status tints, translucent so they layer over any surface */
+    --color-danger-bg: color-mix(in srgb, var(--color-danger-text) 12%, transparent);
     --color-warning-bg: color-mix(in srgb, var(--color-warning-text) 12%, transparent);
     --color-success-bg: color-mix(in srgb, var(--color-success-text) 12%, transparent);
     --color-accent-bg: color-mix(in srgb, var(--color-accent-text) 12%, transparent);
     --color-primary-bg: color-mix(in srgb, var(--color-primary) 12%, transparent);
 
-    /* Effects ----------------------------------------------------------- */
-    --shadow-chip: 0 1px 2px rgba(15, 23, 42, 0.10),
-    0 0 0 1px rgba(15, 23, 42, 0.05);
+    /* Effects */
+    --shadow-chip: 0 1px 3px rgba(16, 36, 42, 0.25);
 
+    /* Charts. Primary, accent and secondary stay apart for colour-blind readers
+       when stacked in that order; danger is only ever placed beside primary. */
+    --chart-primary-color: #00809b;
+    --chart-accent-color: #d08a10;
+    --chart-secondary-color: #8a63b8;
+    --chart-success-color: #1f7a4a;
+    --chart-warning-color: #d08a10;
+    --chart-danger-color: #cf4a55;
 
-    /* Charts ----------------------------------------------------------- */
-    --chart-primary-color: #7C9CBF;
-    --chart-secondary-color: #B7A7C9;
-    --chart-success-color: #9DBD9E;
-    --chart-warning-color: #D8B47A;
-    --chart-danger-color: #D79A9A;
-
-    /* Categorical line palette — distinct, saturated hues for charts that draw
-       one line per series (e.g. corpus build-up per investment), where the muted
-       area-chart tones above are too alike to tell thin lines apart. */
-    --chart-cat-1: #2563eb;
-    --chart-cat-2: #16a34a;
-    --chart-cat-3: #ea580c;
-    --chart-cat-4: #9333ea;
-    --chart-cat-5: #dc2626;
-    --chart-cat-6: #0891b2;
-    --chart-cat-7: #ca8a04;
-    --chart-cat-8: #db2777;
-
-    /* override vaadin colors */
-    --vaadin-text-color: var(--color-text-muted);
+    /* Categorical palette for charts drawing one line per investment. The order
+       is what keeps neighbours distinguishable, so append rather than reorder. */
+    --chart-cat-1: #00809b;
+    --chart-cat-2: #d08a10;
+    --chart-cat-3: #b0567f;
+    --chart-cat-4: #7a7f1f;
+    --chart-cat-5: #3f6fd1;
+    --chart-cat-6: #1f7a4a;
+    --chart-cat-7: #8a63b8;
+    --chart-cat-8: #cf4a55;
 }
 
 html.dark {
-    /* Surfaces ---------------------------------------------------------- */
-    --color-surface: #1e293b;
-    --color-surface-raised: #334155;
-    --color-surface-muted: rgba(15, 23, 42, 0.4);
-    --color-surface-overlay: rgba(255, 255, 255, 0.06);
+    --color-page: #0b1519;
+    --color-surface: #122229;
+    --color-surface-raised: #1b3038;
+    --color-surface-overlay: #1b3038;
 
-    /* Borders ----------------------------------------------------------- */
-    --color-border: #334155;
-    --color-border-strong: #475569;
+    --color-deep: #0f2a33;
 
-    /* Text -------------------------------------------------------------- */
-    --color-text: #e2e8f0;
-    --color-text-muted: #94a3b8;
-    --color-text-subtle: #64748b;
+    --color-border: #24393f;
+    --color-border-strong: #3a535b;
+    --color-field-border: #6d848b;
 
-    /* Brand ------------------------------------------------------------- */
-    --color-primary: #60a5fa;
-    --color-primary-strong: #93c5fd;
-    --color-primary-soft: rgba(59, 130, 246, 0.25);
-    --color-focus-ring: rgba(96, 165, 250, 0.6);
+    --color-text: #e8f0f1;
+    --color-text-muted: #9db3b9;
+    --color-text-subtle: #8aa1a8;
 
-    /* Status — text ----------------------------------------------------- */
-    --color-danger-text: #f87171;
-    --color-warning-text: #fbbf24;
-    --color-success-text: #34d399;
-    --color-accent-text: #5eead4;
+    --color-brand: #1f7f95;
+    --color-primary: #7fcfe0;
+    --color-primary-strong: #a6e0ec;
+    --color-primary-soft: #17404b;
 
-    /* Charts ----------------------------------------------------------- */
-    --chart-primary-color: #7FAEDC;
-    --chart-secondary-color: #B8A6D6;
-    --chart-success-color: #9FC8A1;
-    --chart-warning-color: #DDB678;
-    --chart-danger-color: #D89A9A;
+    --radio-pill-selected-background: #1c7488;
+    --radio-pill-selected-text: #ffffff;
 
-    /* Categorical line palette — lighter variants for dark backgrounds. */
-    --chart-cat-1: #60a5fa;
-    --chart-cat-2: #4ade80;
-    --chart-cat-3: #fb923c;
-    --chart-cat-4: #c084fc;
-    --chart-cat-5: #f87171;
-    --chart-cat-6: #22d3ee;
-    --chart-cat-7: #facc15;
-    --chart-cat-8: #f472b6;
+    --color-danger-text: #ff9d94;
+    --color-warning-text: #f2b33d;
+    --color-success-text: #7fd6a4;
+    --color-accent-text: #c9aeee;
 
+    --shadow-chip: 0 1px 3px rgba(0, 0, 0, 0.4);
 
-    /* Status backgrounds (tints work in either theme via color-mix) ----- */
-    /* Effects ----------------------------------------------------------- */
-    --shadow-chip: 0 1px 2px rgba(0, 0, 0, 0.4),
-    0 0 0 1px rgba(255, 255, 255, 0.05);
+    --chart-primary-color: #2f9db3;
+    --chart-accent-color: #c98a1e;
+    --chart-secondary-color: #9a7bd0;
+    --chart-success-color: #45a56b;
+    --chart-warning-color: #c98a1e;
+    --chart-danger-color: #dc6468;
+
+    --chart-cat-1: #2f9db3;
+    --chart-cat-2: #c98a1e;
+    --chart-cat-3: #cc6f9b;
+    --chart-cat-4: #97993a;
+    --chart-cat-5: #5b88e0;
+    --chart-cat-6: #45a56b;
+    --chart-cat-7: #9a7bd0;
+    --chart-cat-8: #dc6468;
 }

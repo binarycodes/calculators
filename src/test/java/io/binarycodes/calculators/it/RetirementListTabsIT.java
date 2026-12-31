@@ -32,10 +32,10 @@ class RetirementListTabsIT extends SpringPlaywrightIT {
     @Test
     @DisplayName("Adding a future expense reduces corpus at retirement")
     void addingFutureExpense_reducesCorpusAtRetirement() {
-        final Locator corpusCard = summaryCard("Corpus at Retirement");
+        final Locator corpusCard = summaryCard("Corpus at retirement");
         final String before = corpusCard.textContent();
 
-        selectFormTab("Future Expenses");
+        selectFormTab("Future expenses");
         clickButton("Add expense");
 
         // The new row's fields are the only visible labels at this point;
@@ -52,13 +52,13 @@ class RetirementListTabsIT extends SpringPlaywrightIT {
     @Test
     @DisplayName("Adding a recurring income increases the final corpus")
     void addingRecurringIncome_increasesFinalCorpus() {
-        final Locator finalCorpusCard = summaryCard("Final Corpus");
+        final Locator finalCorpusCard = summaryCard("Final corpus");
         final String before = finalCorpusCard.textContent();
 
-        selectFormTab("Future Incomes");
+        selectFormTab("Future incomes");
         clickButton("Add recurring income");
 
-        IntegerFieldElement.getByLabel(page, "Start Year").setValue("2031");
+        IntegerFieldElement.getByLabel(page, "Start year").setValue("2031");
         new NumberFieldElement(
                 page.locator("vaadin-custom-field").filter(
                         new Locator.FilterOptions().setHasText("Amount"))

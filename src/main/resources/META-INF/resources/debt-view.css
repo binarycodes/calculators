@@ -1,12 +1,8 @@
 /*
- * Debt-planner screen. Reuses the shared .form-section, .action-row,
- * .summary-row, .chart-card, and .grid-card rules. Only view-specific tweaks
+ * Debt-planner screen. Reuses the shared .form-card, .action-row,
+ * .chart-card, and .grid-card rules. Only view-specific tweaks
  * live here.
  */
-
-.debt-view .summary-row {
-    margin-top: 2.5rem;
-}
 
 .debt-view .debt-row {
     padding-bottom: 0.25rem;

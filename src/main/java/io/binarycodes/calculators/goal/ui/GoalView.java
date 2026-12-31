@@ -1,7 +1,6 @@
 package io.binarycodes.calculators.goal.ui;
 
 import com.vaadin.flow.component.html.H2;
-import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -14,6 +13,7 @@ import io.binarycodes.calculators.base.money.MoneyFormatter;
 import io.binarycodes.calculators.base.money.SupportedCurrency;
 import io.binarycodes.calculators.base.config.CalculatorSettings;
 import io.binarycodes.calculators.base.prefs.UserPreferences;
+import io.binarycodes.calculators.base.ui.AnswerPanel;
 import io.binarycodes.calculators.base.ui.BaseCalculatorView;
 import io.binarycodes.calculators.base.ui.SummaryCard;
 import io.binarycodes.calculators.goal.domain.GoalInputs;
@@ -37,10 +37,10 @@ import io.binarycodes.calculators.goal.service.GoalInputsStore;
 @Menu(title = "Goal Planner", icon = "vaadin:bullseye", order = 2)
 public class GoalView extends BaseCalculatorView<GoalInputs, GoalCalculatorForm> {
 
-    private final SummaryCard monthlyInvestment   = new SummaryCard(getTranslation("summary.goal.monthlyInvestment"), VaadinIcon.CALENDAR.create());
-    private final SummaryCard yearlyInvestment    = new SummaryCard(getTranslation("summary.goal.firstYearInvestment"), VaadinIcon.COIN_PILES.create());
-    private final SummaryCard finalCorpus         = new SummaryCard(getTranslation("summary.goal.finalCorpusGross"), VaadinIcon.FLAG_CHECKERED.create());
-    private final SummaryCard taxAtExit           = new SummaryCard(getTranslation("summary.goal.taxAtExit"), VaadinIcon.INVOICE.create());
+    private final SummaryCard monthlyInvestment   = new SummaryCard(getTranslation("summary.goal.monthlyInvestment"));
+    private final SummaryCard yearlyInvestment    = new SummaryCard(getTranslation("summary.goal.firstYearInvestment"));
+    private final SummaryCard finalCorpus         = new SummaryCard(getTranslation("summary.goal.finalCorpusGross"));
+    private final SummaryCard taxAtExit           = new SummaryCard(getTranslation("summary.goal.taxAtExit"));
 
     private final GoalGrowthChart        growthChart         = new GoalGrowthChart();
     private final GoalPerInvestmentChart perInvestmentChart  = new GoalPerInvestmentChart();
@@ -57,11 +57,11 @@ public class GoalView extends BaseCalculatorView<GoalInputs, GoalCalculatorForm>
                 new GoalCalculatorForm(preferences), "goal", "page.goal");
         this.projectionGrid = new GoalProjectionGrid(preferences);
 
-        add(buildSummaryRow());
+        addResults(buildAnswerPanel());
         this.chartCard = buildChartCard();
-        add(this.chartCard);
+        addResults(this.chartCard);
         this.projectionCard = buildProjectionCard();
-        add(this.projectionCard);
+        addResults(this.projectionCard);
     }
 
     @Override
@@ -110,17 +110,10 @@ public class GoalView extends BaseCalculatorView<GoalInputs, GoalCalculatorForm>
         this.projectionGrid.update(result.rows());
     }
 
-    private HorizontalLayout buildSummaryRow() {
-        final HorizontalLayout summaryRow = new HorizontalLayout(
-                this.monthlyInvestment, this.yearlyInvestment,
-                this.finalCorpus, this.taxAtExit);
-        summaryRow.addClassName("summary-row");
-        summaryRow.setWidthFull();
-        summaryRow.setFlexGrow(1,
-                this.monthlyInvestment, this.yearlyInvestment,
-                this.finalCorpus, this.taxAtExit);
-        summaryRow.setSpacing(true);
-        return summaryRow;
+    private AnswerPanel buildAnswerPanel() {
+        return new AnswerPanel(this.monthlyInvestment,
+                this.yearlyInvestment, this.finalCorpus,
+                this.taxAtExit);
     }
 
     private VerticalLayout buildChartCard() {

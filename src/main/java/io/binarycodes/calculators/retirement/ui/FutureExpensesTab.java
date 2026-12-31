@@ -68,7 +68,7 @@ class FutureExpensesTab extends VerticalLayout implements TabIndicator.Source {
 
     private Component buildFixedCard() {
         final Span intro = new Span(Translations.get("retirement.futExp.fixedIntro"));
-        intro.getStyle().setColor("var(--vaadin-secondary-text-color, #71717a)");
+        intro.addClassName("muted-text");
 
         this.fixedRowsContainer.setPadding(false);
         this.fixedRowsContainer.setSpacing(true);
@@ -86,7 +86,7 @@ class FutureExpensesTab extends VerticalLayout implements TabIndicator.Source {
 
     private Component buildRecurringCard() {
         final Span intro = new Span(Translations.get("retirement.futExp.recurringIntro"));
-        intro.getStyle().setColor("var(--vaadin-secondary-text-color, #71717a)");
+        intro.addClassName("muted-text");
 
         this.recurringRowsContainer.setPadding(false);
         this.recurringRowsContainer.setSpacing(true);

@@ -30,8 +30,8 @@ class RetirementCalculatorFormIT extends SpringPlaywrightIT {
     @DisplayName("Default load renders all four summary cards")
     void defaultLoad_rendersAllSummaryCards() {
         for (final String title : new String[]{
-                "Corpus at Retirement", "Annual Expenses at Retirement",
-                "Corpus Lasts Until", "Final Corpus"}) {
+                "Corpus at retirement", "Annual expenses at retirement",
+                "Corpus lasts until", "Final corpus"}) {
             assertThat(summaryCard(title)).isVisible();
         }
     }
@@ -39,10 +39,10 @@ class RetirementCalculatorFormIT extends SpringPlaywrightIT {
     @Test
     @DisplayName("Editing the inflation rate updates the annual-expenses summary")
     void editingInflationRate_updatesAnnualExpensesSummary() {
-        final Locator annualExpenses = summaryCard("Annual Expenses at Retirement");
+        final Locator annualExpenses = summaryCard("Annual expenses at retirement");
         final String before = annualExpenses.textContent();
 
-        final NumberFieldElement inflation = NumberFieldElement.getByLabel(page, "Inflation Rate");
+        final NumberFieldElement inflation = NumberFieldElement.getByLabel(page, "Inflation rate");
         inflation.assertVisible();
         inflation.setValue("12");
 
@@ -52,8 +52,8 @@ class RetirementCalculatorFormIT extends SpringPlaywrightIT {
     @Test
     @DisplayName("Retirement age below current age is flagged invalid")
     void retireAgeBelowCurrentAge_isFlaggedInvalid() {
-        final IntegerFieldElement currentAge = IntegerFieldElement.getByLabel(page, "Current Age");
-        final IntegerFieldElement retireAge = IntegerFieldElement.getByLabel(page, "Retirement Age");
+        final IntegerFieldElement currentAge = IntegerFieldElement.getByLabel(page, "Current age");
+        final IntegerFieldElement retireAge = IntegerFieldElement.getByLabel(page, "Retirement age");
 
         currentAge.setValue("50");
         retireAge.setValue("40");

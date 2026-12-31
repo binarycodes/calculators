@@ -30,11 +30,11 @@ class DebtPlanIT extends SpringPlaywrightIT {
     @Test
     @DisplayName("The total-interest card shows today's money and reacts to inflation")
     void totalInterestCard_showsTodaysMoney_andReactsToInflation() {
-        final Locator totalInterest = summaryCard("Total Interest");
+        final Locator totalInterest = summaryCard("Total interest");
         assertThat(totalInterest).containsText("today's money");
         final String before = totalInterest.textContent();
 
-        NumberFieldElement.getByLabel(page, "Inflation Rate").setValue("20");
+        NumberFieldElement.getByLabel(page, "Inflation rate").setValue("20");
 
         assertThat(totalInterest).not().hasText(before);
         assertThat(totalInterest).containsText("today's money");

@@ -7,9 +7,9 @@
     }
 
     & .real > path {
-        fill: var(--chart-warning-color);
+        fill: var(--chart-accent-color);
         fill-opacity: 1;
-        stroke: var(--chart-warning-color);
+        stroke: var(--chart-accent-color);
         stroke-width: 1px;
     }
 }

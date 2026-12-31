@@ -63,7 +63,7 @@ Project-wide rules. Once a pattern is established here, follow it without prompt
 
 - Every form and result is usable from ~375px to wide desktop with no horizontal overflow.
 - Field grids use `FormLayout` with responsive steps, collapsing to one column.
-- Repeating rows add the `form-row` class; summary-card rows add `summary-row`.
+- Repeating rows add the `form-row` class; a calculator's summary cards go in an `AnswerPanel`, headline figure first.
 - Containers fill width (`setWidthFull()`); no fixed pixel widths.
 - Verify at mobile and desktop widths before declaring done.
 

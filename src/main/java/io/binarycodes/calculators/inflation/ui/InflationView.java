@@ -1,7 +1,5 @@
 package io.binarycodes.calculators.inflation.ui;
 
-import com.vaadin.flow.component.icon.VaadinIcon;
-import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.tabs.TabSheet;
 import com.vaadin.flow.router.Menu;
@@ -11,6 +9,7 @@ import io.binarycodes.calculators.base.money.MoneyFormatter;
 import io.binarycodes.calculators.base.money.SupportedCurrency;
 import io.binarycodes.calculators.base.config.CalculatorSettings;
 import io.binarycodes.calculators.base.prefs.UserPreferences;
+import io.binarycodes.calculators.base.ui.AnswerPanel;
 import io.binarycodes.calculators.base.ui.BaseCalculatorView;
 import io.binarycodes.calculators.base.ui.SummaryCard;
 import io.binarycodes.calculators.inflation.domain.InflationInputs;
@@ -32,8 +31,8 @@ import java.math.BigDecimal;
 @Menu(title = "Inflation Projection", icon = "vaadin:trending-up", order = 3)
 public class InflationView extends BaseCalculatorView<InflationInputs, InflationCalculatorForm> {
 
-    private final SummaryCard enteredCard = new SummaryCard(getTranslation("summary.inflation.amountToday"), VaadinIcon.MONEY.create());
-    private final SummaryCard resultCard = new SummaryCard(getTranslation("summary.inflation.amountAfter"), VaadinIcon.TIME_FORWARD.create());
+    private final SummaryCard enteredCard = new SummaryCard(getTranslation("summary.inflation.amountToday"));
+    private final SummaryCard resultCard = new SummaryCard(getTranslation("summary.inflation.amountAfter"));
     private final InflationChart chart = new InflationChart();
     private final InflationBandChart bandChart = new InflationBandChart();
     private final VerticalLayout chartCard;
@@ -45,9 +44,9 @@ public class InflationView extends BaseCalculatorView<InflationInputs, Inflation
         super(preferences, inputsStore, defaultsProvider, settings,
                 new InflationCalculatorForm(preferences), "inflation", "page.inflation");
 
-        add(buildSummaryRow());
+        addResults(buildAnswerPanel());
         this.chartCard = buildChartCard();
-        add(this.chartCard);
+        addResults(this.chartCard);
     }
 
     @Override
@@ -89,13 +88,9 @@ public class InflationView extends BaseCalculatorView<InflationInputs, Inflation
         this.bandChart.update(result, currency, inputs.getInflationVariationPct());
     }
 
-    private HorizontalLayout buildSummaryRow() {
-        final HorizontalLayout summaryRow = new HorizontalLayout(this.enteredCard, this.resultCard);
-        summaryRow.addClassName("summary-row");
-        summaryRow.setWidthFull();
-        summaryRow.setFlexGrow(1, this.enteredCard, this.resultCard);
-        summaryRow.setSpacing(true);
-        return summaryRow;
+    private AnswerPanel buildAnswerPanel() {
+        return new AnswerPanel(this.resultCard,
+                this.enteredCard);
     }
 
     private VerticalLayout buildChartCard() {

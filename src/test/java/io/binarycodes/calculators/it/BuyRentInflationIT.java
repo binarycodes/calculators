@@ -29,13 +29,13 @@ class BuyRentInflationIT extends SpringPlaywrightIT {
     @Test
     @DisplayName("Net-worth cards show today's money and react to the inflation rate")
     void netWorthCards_showTodaysMoney_andReactToInflation() {
-        final Locator buyCard = summaryCard("Net Worth: Buy");
+        final Locator buyCard = summaryCard("Net worth: buy");
         assertThat(buyCard).containsText("today's money");
         final String before = buyCard.textContent();
 
         // A higher inflation rate deflates the future net worth harder, so the
         // today's-money figure must change.
-        NumberFieldElement.getByLabel(page, "Inflation Rate").setValue("20");
+        NumberFieldElement.getByLabel(page, "Inflation rate").setValue("20");
 
         assertThat(buyCard).not().hasText(before);
         assertThat(buyCard).containsText("today's money");

@@ -6,8 +6,8 @@
     }
 
     & .interest > path {
-        fill: var(--chart-success-color);
+        fill: var(--chart-accent-color);
         fill-opacity: 1;
-        stroke: var(--chart-success-color);
+        stroke: var(--chart-accent-color);
     }
 }
