@@ -1,0 +1,32 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "npm is left out: the Vaadin build owns package.json and keeps it in step with the Vaadin version",
+  "enabledManagers": ["github-actions", "maven", "dockerfile"],
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "semanticCommits": "enabled",
+  "platformCommit": "enabled",
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "actions are pinned to commit SHAs and never reach the image; merge once CI passes",
+      "matchManagers": ["github-actions"],
+      "groupName": "github-actions",
+      "semanticCommitType": "ci",
+      "semanticCommitScope": null,
+      "automerge": true
+    },
+    {
+      "description": "the Vaadin BOM and Maven plugin must run the same release",
+      "matchPackageNames": ["com.vaadin:**"],
+      "groupName": "vaadin"
+    },
+    {
+      "description": "the JDK is pinned across the pom, run.conf, CI and the Dockerfile, and node has to suit renovate; move by hand",
+      "matchPackageNames": ["eclipse-temurin", "java-jdk", "actions/node-versions"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}
