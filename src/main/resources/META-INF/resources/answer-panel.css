@@ -1,5 +1,5 @@
 /*
- * The calculator's answer: a petrol panel with one large headline figure and
+ * The calculator's answer: a navy panel with one large headline figure and
  * the supporting figures as label/value lines. The figures are Vaadin cards,
  * stripped of their own framing so the panel reads as a single surface.
  */
@@ -11,7 +11,8 @@
     align-items: center;
     gap: 1rem 2.5rem;
     padding: 1.25rem 1.5rem;
-    border-radius: 0.9375rem;
+    border-inline-start: 4px solid var(--color-deep-highlight);
+    border-radius: var(--radius-surface);
     background: var(--color-deep);
     color: var(--color-deep-text);
 }

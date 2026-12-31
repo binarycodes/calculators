@@ -6,7 +6,7 @@
 .share-link-button vaadin-button {
     color: var(--color-text-muted);
     background-color: var(--color-surface-overlay);
-    border-radius: 999px;
+    border-radius: var(--radius-control);
     transition: color 0.12s ease, background-color 0.12s ease;
 
     &:hover {

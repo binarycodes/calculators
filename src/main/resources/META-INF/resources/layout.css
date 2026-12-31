@@ -54,7 +54,7 @@
  * on one line while there is room and wraps only once the header runs out. */
 .form-card-message {
     padding: 0.2rem 0.65rem;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-control);
     background-color: var(--color-danger-bg);
     color: var(--color-danger-text);
     font-size: 0.8rem;
@@ -111,7 +111,7 @@
         gap: 0.5rem 0.75rem;
         padding: 1rem;
         border: 1px solid var(--color-border);
-        border-radius: 0.75rem;
+        border-radius: var(--radius-surface);
         background: var(--color-surface);
     }
 
@@ -140,7 +140,7 @@
 .grid-card {
     min-width: 0;
     border: 1px solid var(--color-border);
-    border-radius: 0.9375rem;
+    border-radius: var(--radius-surface);
     background: var(--color-surface);
 }
 

@@ -1,16 +1,16 @@
 /*
- * The frame around every screen: the petrol navigation drawer with its brand
+ * The frame around every screen: the navigation drawer with its brand
  * link and calculator list, and the bar holding the currency and theme controls.
  */
 
 /* Aura paints the drawer from this variable when it overlays the page. */
 vaadin-app-layout {
-    --vaadin-app-layout-drawer-background: var(--color-deep);
+    --vaadin-app-layout-drawer-background: var(--color-nav);
 }
 
 vaadin-app-layout::part(drawer) {
-    background: var(--color-deep);
-    border-inline-end: 0;
+    background: var(--color-nav);
+    border-inline-end: 1px solid var(--color-nav-border);
 }
 
 vaadin-app-layout::part(navbar) {
@@ -39,7 +39,7 @@ a.brand-link {
     align-items: center;
     gap: 0.625rem;
     padding: 1.25rem 1.5rem 0.75rem;
-    color: var(--color-deep-text);
+    color: var(--color-nav-text);
     text-decoration: none;
 }
 
@@ -53,28 +53,28 @@ a.brand-link {
 
 .brand-mark {
     flex: none;
-    color: var(--color-deep-highlight);
+    color: var(--color-nav-marker);
 }
 
 a.brand-link:focus-visible {
-    outline: 2px solid var(--color-deep-highlight);
+    outline: 2px solid var(--color-nav-marker);
     outline-offset: -4px;
-    border-radius: 0.75rem;
+    border-radius: var(--radius-control);
 }
 
 vaadin-side-nav-item {
-    --vaadin-text-color: var(--color-deep-text-muted);
-    --vaadin-side-nav-item-text-color: var(--color-deep-text-muted);
-    --vaadin-focus-ring-color: var(--color-deep-highlight);
+    --vaadin-text-color: var(--color-nav-text-muted);
+    --vaadin-side-nav-item-text-color: var(--color-nav-text-muted);
+    --vaadin-focus-ring-color: var(--color-nav-marker);
 }
 
 vaadin-side-nav-item::part(content) {
     min-height: 2.75rem;
     padding-block: 0;
     border-color: transparent;
-    border-radius: 0.5625rem;
+    border-radius: 0;
     background: transparent;
-    color: var(--color-deep-text-muted);
+    color: var(--color-nav-text-muted);
 }
 
 vaadin-side-nav-item > vaadin-icon {
@@ -82,15 +82,16 @@ vaadin-side-nav-item > vaadin-icon {
 }
 
 vaadin-side-nav-item:hover::part(content) {
-    background: var(--color-deep-hover);
-    color: var(--color-deep-text);
+    background: var(--color-nav-hover);
+    color: var(--color-nav-text);
 }
 
 vaadin-side-nav-item[current]::part(content) {
-    background: var(--color-deep-selected);
-    color: var(--color-deep-text);
+    background: var(--color-nav-selected);
+    color: var(--color-nav-text);
+    box-shadow: inset 3px 0 var(--color-nav-marker);
 }
 
 vaadin-side-nav-item[current] > vaadin-icon {
-    color: var(--color-deep-highlight);
+    color: var(--color-nav-marker);
 }

@@ -18,7 +18,18 @@ html {
     --vaadin-focus-ring-color: var(--color-primary);
 }
 
-/* Aura's accent text step is derived from a mid-tone; the dark petrol fill is
+/* Two corner sizes: one for framed surfaces, a tighter one for the controls and
+ * highlights inside them. */
+html {
+    --radius-surface: 0.25rem;
+    --radius-control: 0.1875rem;
+    --vaadin-radius-s: var(--radius-control);
+    --vaadin-radius-m: var(--radius-control);
+    --vaadin-radius-l: var(--radius-surface);
+    --vaadin-badge-border-radius: var(--radius-control);
+}
+
+/* Aura's accent text step is derived from a mid-tone; the navy fill is
  * too deep for that, so point it at the readable step directly. */
 vaadin-button:not([theme~='primary']),
 vaadin-tab[selected] {
@@ -28,7 +39,7 @@ vaadin-tab[selected] {
 html {
     --vaadin-card-background: var(--color-surface);
     --vaadin-card-border-color: var(--color-border);
-    --vaadin-card-border-radius: 0.9375rem;
+    --vaadin-card-border-radius: var(--radius-surface);
     --vaadin-card-padding: 1.25rem;
     --vaadin-card-title-font-size: 1rem;
     --vaadin-card-title-font-weight: 600;

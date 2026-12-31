@@ -21,17 +21,21 @@ vaadin-radio-group.segmented-toggle {
 
     background-color: var(--radio-pill-background);
     padding: 0.1875rem;
-    border-radius: 0.6875rem;
+    border-radius: var(--radius-surface);
 }
 
+/* Vaadin pads the group to line it up with text fields; inside the track that
+ * only shows as uneven space above and below the options. */
 vaadin-radio-group.segmented-toggle::part(group-field) {
     flex-direction: row;
+    padding-block: 0;
+    border-block-width: 0;
     gap: 0.125rem;
 }
 
 vaadin-radio-group.segmented-toggle vaadin-radio-button {
     background-color: transparent;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-control);
     transition: color 0.12s ease, background-color 0.12s ease;
 
     &[checked] {

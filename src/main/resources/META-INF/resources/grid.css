@@ -76,7 +76,7 @@ vaadin-grid::part(corpus-end-healthy) {
     width: 1rem;
     height: 1rem;
     flex: 0 0 auto;
-    border-radius: 3px;
+    border-radius: var(--radius-control);
     border: 1px solid var(--color-border);
 }
 

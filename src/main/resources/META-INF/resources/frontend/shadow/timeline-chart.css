@@ -1,6 +1,6 @@
 /*
  * Retirement "Plan Timeline" chart. A muted connector line with one marker per
- * year; ordinary years use the secondary tone, while the key years (retirement,
+ * year; ordinary years use the accent tone, while the key years (retirement,
  * drawdown, depletion) are coloured from the semantic chart tokens. Scoped to
  * this chart's host class so nothing leaks to the other charts.
  */
@@ -12,8 +12,8 @@
     }
 
     & .highcharts-point {
-        fill: var(--chart-secondary-color);
-        stroke: var(--chart-secondary-color);
+        fill: var(--chart-accent-color);
+        stroke: var(--chart-accent-color);
     }
 
     & .highcharts-point.retirement-year {
