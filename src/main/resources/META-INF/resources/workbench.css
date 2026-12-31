@@ -67,6 +67,12 @@
         min-width: 0;
     }
 
+    /* A sticky panel stops at the end of its column, so the column has to be as
+     * tall as a long form beside it. */
+    .calculator-results {
+        align-self: stretch;
+    }
+
     .calculator-results > .answer-panel {
         position: sticky;
         top: 0;
