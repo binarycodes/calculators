@@ -16,6 +16,7 @@
     --color-deep: #0d3540;
     --color-deep-text: #ffffff;
     --color-deep-text-muted: #b3cbd1;
+    --color-deep-label: #dce8ea;
     --color-deep-border: rgba(255, 255, 255, 0.16);
     --color-deep-hover: rgba(255, 255, 255, 0.07);
     --color-deep-selected: rgba(255, 255, 255, 0.12);

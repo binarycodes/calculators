@@ -5,6 +5,7 @@
  */
 
 .answer-panel {
+    container: answer / inline-size;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -20,16 +21,16 @@
     --vaadin-card-border-width: 0px;
     --vaadin-card-padding: 0;
     --vaadin-card-shadow: none;
-    --vaadin-card-title-color: var(--color-deep-text-muted);
-    --vaadin-card-title-font-size: 0.875rem;
-    --vaadin-card-title-font-weight: 400;
+    --vaadin-card-title-color: var(--color-deep-label);
+    --vaadin-card-title-font-size: 1rem;
+    --vaadin-card-title-font-weight: 500;
     --vaadin-card-title-line-height: 1.4;
 }
 
 .answer-details {
     display: grid;
     flex: 2 1 20rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: 0.5rem 2.5rem;
     min-width: 0;
 }
@@ -47,9 +48,31 @@
     text-align: end;
 }
 
+/* With room to spare, each label goes directly above its figure: pushed to
+ * opposite ends of a wide column, the two are hard to match up. */
+@container answer (min-width: 48rem) {
+    .answer-details {
+        grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+        gap: 0.75rem 1.5rem;
+        align-items: start;
+    }
+
+    .answer-details .summary-card {
+        --vaadin-card-gap: 0.125rem;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+
+    .answer-details .summary-card::part(content) {
+        max-width: none;
+        text-align: start;
+    }
+}
+
 .summary-card-value {
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 1.1875rem;
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
     color: var(--color-deep-text);
@@ -69,8 +92,8 @@
 
 .summary-card-subtitle {
     display: block;
-    font-size: 0.8125rem;
-    color: var(--color-deep-text-muted);
+    font-size: 0.875rem;
+    color: var(--color-deep-label);
 }
 
 .summary-card[status='success'] .summary-card-value {
