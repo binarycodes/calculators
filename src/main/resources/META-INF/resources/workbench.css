@@ -48,9 +48,15 @@
 @container calculator (min-width: 60rem) {
     .calculator-workbench {
         display: grid;
-        grid-template-columns: 24rem minmax(0, 1fr);
+        grid-template-columns: clamp(24rem, 32%, 44rem) minmax(0, 1fr);
         gap: 1.5rem;
         align-items: start;
+    }
+
+    /* Forms built from tabs and repeating rows need more room than a few plain
+     * fields: enough for every tab, and for a row to sit on one line. */
+    :is(.retirement-view, .goal-view, .xirr-view, .debt-view) .calculator-workbench {
+        grid-template-columns: clamp(26rem, 42%, 64rem) minmax(0, 1fr);
     }
 
     .calculator-inputs,
@@ -65,12 +71,6 @@
         position: sticky;
         top: 0;
         z-index: 2;
-    }
-}
-
-@container calculator (min-width: 125rem) {
-    .calculator-workbench {
-        grid-template-columns: 28rem minmax(0, 1fr);
     }
 }
 
