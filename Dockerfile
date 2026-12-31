@@ -1,6 +1,10 @@
 ARG JAVA_VERSION="21"
 
 FROM maven:3.9-eclipse-temurin-${JAVA_VERSION} AS build
+# The Vaadin build downloads its own Node.js, which needs this library to start.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libatomic1 \
+    && rm -rf /var/lib/apt/lists/*
 # .git is excluded from the build context (.dockerignore), so the deployed commit
 # can't be read here — the caller passes it in (CI uses github.sha).
 ARG GIT_SHA
