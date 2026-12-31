@@ -18,6 +18,14 @@ html {
     --vaadin-focus-ring-color: var(--color-primary);
 }
 
+/* Controls are flat, so Aura's two small elevation steps draw nothing. Menus and
+ * dialogs use its larger steps and still lift off the page. An invisible shadow
+ * rather than `none`, which is invalid in the lists Aura builds from these. */
+html {
+    --aura-shadow-xs: 0 0 transparent;
+    --aura-shadow-s: 0 0 transparent;
+}
+
 /* Two corner sizes: one for framed surfaces, a tighter one for the controls and
  * highlights inside them. */
 html {

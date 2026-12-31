@@ -18,3 +18,10 @@ vaadin-tab[selected] {
     border-end-start-radius: 0;
     border-end-end-radius: 0;
 }
+
+/* The scroll arrows sit on top of the tabs, so without a shadow they need an
+ * outline to stay separate from the label underneath. */
+vaadin-tabs::part(back-button),
+vaadin-tabs::part(forward-button) {
+    border: 1px solid var(--color-border-strong);
+}
