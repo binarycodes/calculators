@@ -1,0 +1,20 @@
+/*
+ * Tab strips. They share the segmented toggle's track colour and the marker edge
+ * on the selected item, so every "one of these" control reads alike.
+ */
+
+/* Aura gives tabs a transparent border, which would leave a sliver below the
+ * marker; the padding makes up for its width. */
+html {
+    --vaadin-tabs-background: var(--color-surface-overlay);
+    --vaadin-tab-border-width: 0px;
+    --vaadin-tab-padding: 0.4375rem 0.5625rem;
+}
+
+vaadin-tab[selected] {
+    --vaadin-tab-background: var(--radio-pill-selected-background);
+    --vaadin-tab-text-color: var(--radio-pill-selected-text);
+    box-shadow: var(--shadow-selected);
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+}

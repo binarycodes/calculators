@@ -40,7 +40,9 @@ vaadin-radio-group.segmented-toggle vaadin-radio-button {
 
     &[checked] {
         background-color: var(--radio-pill-selected-background);
-        box-shadow: var(--shadow-chip);
+        box-shadow: var(--shadow-selected);
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
     }
 
     /* Colour the label, not the host: Vaadin paints the slotted label via

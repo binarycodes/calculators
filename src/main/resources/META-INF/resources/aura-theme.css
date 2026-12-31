@@ -31,8 +31,7 @@ html {
 
 /* Aura's accent text step is derived from a mid-tone; the navy fill is
  * too deep for that, so point it at the readable step directly. */
-vaadin-button:not([theme~='primary']),
-vaadin-tab[selected] {
+vaadin-button:not([theme~='primary']) {
     --aura-accent-text-color: var(--color-primary);
 }
 

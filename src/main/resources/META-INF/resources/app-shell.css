@@ -53,11 +53,11 @@ a.brand-link {
 
 .brand-mark {
     flex: none;
-    color: var(--color-nav-marker);
+    color: var(--color-marker);
 }
 
 a.brand-link:focus-visible {
-    outline: 2px solid var(--color-nav-marker);
+    outline: 2px solid var(--color-marker);
     outline-offset: -4px;
     border-radius: var(--radius-control);
 }
@@ -65,7 +65,7 @@ a.brand-link:focus-visible {
 vaadin-side-nav-item {
     --vaadin-text-color: var(--color-nav-text-muted);
     --vaadin-side-nav-item-text-color: var(--color-nav-text-muted);
-    --vaadin-focus-ring-color: var(--color-nav-marker);
+    --vaadin-focus-ring-color: var(--color-marker);
 }
 
 vaadin-side-nav-item::part(content) {
@@ -89,9 +89,9 @@ vaadin-side-nav-item:hover::part(content) {
 vaadin-side-nav-item[current]::part(content) {
     background: var(--color-nav-selected);
     color: var(--color-nav-text);
-    box-shadow: inset 3px 0 var(--color-nav-marker);
+    box-shadow: inset 3px 0 var(--color-marker);
 }
 
 vaadin-side-nav-item[current] > vaadin-icon {
-    color: var(--color-nav-marker);
+    color: var(--color-marker);
 }

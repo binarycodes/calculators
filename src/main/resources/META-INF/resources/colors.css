@@ -28,7 +28,6 @@
     --color-nav-border: #d9e0ec;
     --color-nav-hover: #f1f4fb;
     --color-nav-selected: #e6edfb;
-    --color-nav-marker: #001a47;
 
     /* Borders */
     --color-border: #d9e0ec;
@@ -46,6 +45,9 @@
     --color-primary: #001a47;
     --color-primary-strong: #001130;
     --color-primary-soft: #e6edfb;
+
+    /* Edge drawn on whatever is currently selected: page, tab or option */
+    --color-marker: #001a47;
 
     /* Segmented toggle */
     --radio-pill-background: var(--color-surface-overlay);
@@ -66,8 +68,8 @@
     --color-accent-bg: color-mix(in srgb, var(--color-accent-text) 12%, transparent);
     --color-primary-bg: color-mix(in srgb, var(--color-primary) 12%, transparent);
 
-    /* Effects */
-    --shadow-chip: 0 1px 3px rgba(0, 26, 71, 0.25);
+    /* Flat edge under a selected tab or option */
+    --shadow-selected: inset 0 -2px var(--color-marker);
 
     /* Charts. Primary, accent and secondary stay apart for colour-blind readers
        when stacked in that order; danger is only ever placed beside primary. */
@@ -104,7 +106,6 @@ html.dark {
     --color-nav-border: #29354c;
     --color-nav-hover: #182235;
     --color-nav-selected: #1d2b4d;
-    --color-nav-marker: #5fd0fa;
 
     --color-border: #29354c;
     --color-border-strong: #3d4c68;
@@ -119,6 +120,8 @@ html.dark {
     --color-primary-strong: #c8d6ff;
     --color-primary-soft: #1d2b4d;
 
+    --color-marker: #5fd0fa;
+
     --radio-pill-selected-background: #2f55cf;
     --radio-pill-selected-text: #ffffff;
 
@@ -126,8 +129,6 @@ html.dark {
     --color-warning-text: #f2b33d;
     --color-success-text: #7fd6a4;
     --color-accent-text: #c9aeee;
-
-    --shadow-chip: 0 1px 3px rgba(0, 0, 0, 0.4);
 
     --chart-primary-color: #4a66ee;
     --chart-accent-color: #14a3c7;
