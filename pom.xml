@@ -18,7 +18,7 @@
     <properties>
         <java.version>21</java.version>
         <vaadin.version>25.4.1</vaadin.version>
-        <icu4j.version>78.3</icu4j.version>
+        <icu4j.version>79.1</icu4j.version>
         <dramafinder.version>1.2.4</dramafinder.version>
         <playwright.version>1.66.1</playwright.version>
         <jacoco.version>0.8.16</jacoco.version>
